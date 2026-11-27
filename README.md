@@ -1,5 +1,4 @@
 <p align="center">
-  <img src="assets/readme-hero.svg" alt="Retail Vision AI & 3D Digital Twin Architectural Banner" width="100%" />
 </p>
 
 <p align="center">
