@@ -181,7 +181,7 @@ function updateRpiUI() {
 
     for (var i = 0; i < 4; i++) {
         var fpsEl = document.getElementById("rpiCamFps" + i);
-        if (fpsEl) fpsEl.textContent = (28 + Math.floor(Math.random() * 5)) + " FPS";
+        if (fpsEl) fpsEl.textContent = "Simulado";
     }
 
     var led = document.getElementById("rpiHatLed");
@@ -259,12 +259,12 @@ function init() {
         setInterval(updateRpiUI, 2000);
         setInterval(function() {
             var msgs = [
-                "[INFER] Frame procesado: " + (Math.floor(Math.random() * 50) + 10) + " detecciones, " + (1.2 + Math.random() * 1.5).toFixed(1) + "s",
-                "[NPU] Throughput: " + (Math.floor(Math.random() * 5) + 10) + " TOPS activos",
-                "[MEM] Buffer frames: " + (Math.floor(Math.random() * 3) + 1) + "/4 camaras procesadas",
-                "[NET] Sync inventario: " + (Math.floor(Math.random() * 20) + 5) + " registros actualizados",
-                "[TEMP] Core temp: " + Math.round(rpiStats.temp) + "C — Throttle: OFF",
-                "[CAM] PTZ reposicionando a estante " + SHELVES[Math.floor(Math.random() * 8)].name
+                "[SIM] Frame simulado: " + (Math.floor(Math.random() * 50) + 10) + " detecciones",
+                "[SIM] Modo demo 3D interactivo activo",
+                "[MEM] Buffer simulado: " + (Math.floor(Math.random() * 3) + 1) + "/4 camaras",
+                "[NET] Sync inventario demo: " + (Math.floor(Math.random() * 20) + 5) + " registros",
+                "[TEMP] Temp simulada: " + Math.round(rpiStats.temp) + "C",
+                "[CAM] Vista enfocada en estante " + SHELVES[Math.floor(Math.random() * 8)].name
             ];
             addRpiLog(msgs[Math.floor(Math.random() * msgs.length)]);
         }, 5000);
@@ -635,11 +635,11 @@ var modalClose = document.getElementById("modalClose");
 
 function openModal(sid) {
     var d = SHELVES[sid]; if (!d) return;
-    document.getElementById("modalTitle").textContent = d.name + " — Deteccion AI";
+    document.getElementById("modalTitle").textContent = d.name + " — Simulacion YOLOv8";
     document.getElementById("modalDetCount").textContent = d.det;
-    document.getElementById("modalConf").textContent = d.conf + "%";
-    document.getElementById("modalTime").textContent = d.time;
-    document.getElementById("modalModel").textContent = "YOLO11x+RT-DETR+RF-DETR";
+    document.getElementById("modalConf").textContent = "Simulacion";
+    document.getElementById("modalTime").textContent = "N/D";
+    document.getElementById("modalModel").textContent = "YOLOv8 (Sim.)";
     document.getElementById("modalRes").textContent = d.res;
     document.getElementById("modalImageDetected").src = d.imgDet;
     document.getElementById("modalImageOriginal").src = d.imgOrig;
@@ -652,10 +652,9 @@ function openModal(sid) {
     var pl = document.getElementById("productList"); pl.innerHTML = "";
     var colors = ["#4f7fff", "#34d399", "#a78bfa", "#fb923c", "#60a5fa", "#f87171", "#22d3ee", "#fbbf24"];
     d.products.forEach(function(p, i) {
-        var conf = (85 + Math.random() * 14).toFixed(1);
         var invItem = inventory.find(function(it) { return it.name === p && it.shelfId === sid; });
         var qtyStr = invItem ? " (" + invItem.qty + " uds)" : "";
-        pl.innerHTML += '<div class="product-item"><span class="product-dot" style="background:' + colors[i % 8] + '"></span><span class="product-name">' + p + qtyStr + '</span><span class="product-conf">' + conf + '%</span></div>';
+        pl.innerHTML += '<div class="product-item"><span class="product-dot" style="background:' + colors[i % 8] + '"></span><span class="product-name">' + p + qtyStr + '</span><span class="product-conf">Demo</span></div>';
     });
 
     modalOverlay.classList.add("active");

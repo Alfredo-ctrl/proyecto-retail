@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Retail Vision AI — Demo Interactivo 3D</title>
-    <meta name="description" content="Sistema de inventario automatico por vision computacional. Camaras PTZ/Domo + Raspberry Pi AI HAT + Ensemble YOLO11x + RT-DETR + RF-DETR.">
+    <title>Retail Vision AI — Demo Interactivo 3D (Simulacion)</title>
+    <meta name="description" content="Simulacion interactiva 3D de inventario por vision computacional con YOLOv8 y Three.js. Autor: Alfredo Ramos Olivan.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
@@ -42,13 +42,13 @@
             </div>
             <div>
                 <h1 class="top-title">Retail Vision AI</h1>
-                <p class="top-subtitle">Ensemble YOLO11x + RT-DETR + RF-DETR</p>
+                <p class="top-subtitle">Simulacion 3D — Deteccion YOLOv8</p>
             </div>
         </div>
         <div class="top-bar-center">
             <div class="live-indicator" id="liveIndicator">
                 <span class="live-dot"></span>
-                <span>EN VIVO</span>
+                <span>SIMULACION</span>
             </div>
             <div class="cam-counter" id="camCounter">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
@@ -132,8 +132,8 @@
                     <span class="kpi-value kpi-purple" id="kpiOcc">0%</span>
                 </div>
                 <div class="kpi-card">
-                    <span class="kpi-label">mAP Ensemble</span>
-                    <span class="kpi-value kpi-cyan" id="kpiMap">98.2%</span>
+                    <span class="kpi-label">Modo</span>
+                    <span class="kpi-value kpi-cyan" id="kpiMap">YOLOv8 (Sim.)</span>
                 </div>
             </div>
             <div class="cam-feeds-section">
@@ -149,8 +149,8 @@
                             <div class="cam-feed-overlay" id="camOverlay0"></div>
                         </div>
                         <div class="cam-feed-stats">
-                            <span>42 productos</span>
-                            <span>94% conf.</span>
+                            <span>42 productos (sim.)</span>
+                            <span>YOLOv8</span>
                         </div>
                     </div>
                     <div class="cam-feed" data-cam="1">
@@ -163,8 +163,8 @@
                             <div class="cam-feed-overlay" id="camOverlay1"></div>
                         </div>
                         <div class="cam-feed-stats">
-                            <span>38 productos</span>
-                            <span>96% conf.</span>
+                            <span>38 productos (sim.)</span>
+                            <span>YOLOv8</span>
                         </div>
                     </div>
                     <div class="cam-feed" data-cam="2">
@@ -177,8 +177,8 @@
                             <div class="cam-feed-overlay" id="camOverlay2"></div>
                         </div>
                         <div class="cam-feed-stats">
-                            <span>56 productos</span>
-                            <span>92% conf.</span>
+                            <span>56 productos (sim.)</span>
+                            <span>YOLOv8</span>
                         </div>
                     </div>
                     <div class="cam-feed" data-cam="3">
@@ -191,37 +191,37 @@
                             <div class="cam-feed-overlay" id="camOverlay3"></div>
                         </div>
                         <div class="cam-feed-stats">
-                            <span>31 productos</span>
-                            <span>95% conf.</span>
+                            <span>31 productos (sim.)</span>
+                            <span>YOLOv8</span>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="ensemble-section">
-                <h4>Pipeline de Deteccion (por frame)</h4>
+                <h4>Pipeline Simulado (YOLOv8)</h4>
                 <div class="ensemble-flow">
                     <div class="ens-step">
-                        <div class="ens-icon ens-yolo">Y11</div>
-                        <span>YOLO11x</span>
-                        <small>2.1s · mAP 96.8%</small>
+                        <div class="ens-icon ens-yolo">CL</div>
+                        <span>CLAHE</span>
+                        <small>Contraste</small>
                     </div>
                     <div class="ens-arrow">&rarr;</div>
                     <div class="ens-step">
-                        <div class="ens-icon ens-rtdetr">RT</div>
-                        <span>RT-DETR</span>
-                        <small>1.8s · mAP 95.2%</small>
+                        <div class="ens-icon ens-rtdetr">Y8</div>
+                        <span>YOLOv8n</span>
+                        <small>COCO</small>
                     </div>
                     <div class="ens-arrow">&rarr;</div>
                     <div class="ens-step">
-                        <div class="ens-icon ens-rfdetr">RF</div>
-                        <span>RF-DETR</span>
-                        <small>1.4s · mAP 97.1%</small>
+                        <div class="ens-icon ens-rfdetr">MP</div>
+                        <span>Mapeo</span>
+                        <small>Retail MX</small>
                     </div>
                     <div class="ens-arrow">&rarr;</div>
                     <div class="ens-step ens-final">
-                        <div class="ens-icon ens-wbf">WBF</div>
-                        <span>Fusion</span>
-                        <small>Ensemble: 98.5%</small>
+                        <div class="ens-icon ens-wbf">INV</div>
+                        <span>Stock</span>
+                        <small>Simulacion</small>
                     </div>
                 </div>
             </div>
@@ -312,7 +312,7 @@
     <!-- RASPBERRY PI PANEL -->
     <aside class="rpi-panel" id="rpiPanel">
         <div class="rpi-header">
-            <h3>Raspberry Pi 5 + AI HAT</h3>
+            <h3>Raspberry Pi 5 (Simulacion)</h3>
             <button class="dash-close" id="rpiClose">&times;</button>
         </div>
         <div class="rpi-content">
@@ -323,7 +323,7 @@
                         <div class="rpi-chip-glow"></div>
                     </div>
                     <div class="rpi-hat">
-                        <span class="rpi-hat-label">Hailo-8L</span>
+                        <span class="rpi-hat-label">Edge Sim</span>
                         <div class="rpi-hat-led" id="rpiHatLed"></div>
                     </div>
                     <div class="rpi-ports">
@@ -377,35 +377,35 @@
                     <div class="rpi-cam-item" id="rpiCam0">
                         <div class="rpi-cam-dot rpi-cam-connected"></div>
                         <span class="rpi-cam-name">CAM-01 PTZ</span>
-                        <span class="rpi-cam-status">Conectada</span>
-                        <span class="rpi-cam-fps" id="rpiCamFps0">30 FPS</span>
+                        <span class="rpi-cam-status">Simulada</span>
+                        <span class="rpi-cam-fps" id="rpiCamFps0">Simulado</span>
                     </div>
                     <div class="rpi-cam-item" id="rpiCam1">
                         <div class="rpi-cam-dot rpi-cam-connected"></div>
                         <span class="rpi-cam-name">CAM-02 Domo</span>
-                        <span class="rpi-cam-status">Conectada</span>
-                        <span class="rpi-cam-fps" id="rpiCamFps1">30 FPS</span>
+                        <span class="rpi-cam-status">Simulada</span>
+                        <span class="rpi-cam-fps" id="rpiCamFps1">Simulado</span>
                     </div>
                     <div class="rpi-cam-item" id="rpiCam2">
                         <div class="rpi-cam-dot rpi-cam-connected"></div>
                         <span class="rpi-cam-name">CAM-03 PTZ</span>
-                        <span class="rpi-cam-status">Conectada</span>
-                        <span class="rpi-cam-fps" id="rpiCamFps2">30 FPS</span>
+                        <span class="rpi-cam-status">Simulada</span>
+                        <span class="rpi-cam-fps" id="rpiCamFps2">Simulado</span>
                     </div>
                     <div class="rpi-cam-item" id="rpiCam3">
                         <div class="rpi-cam-dot rpi-cam-connected"></div>
                         <span class="rpi-cam-name">CAM-04 Domo</span>
-                        <span class="rpi-cam-status">Conectada</span>
-                        <span class="rpi-cam-fps" id="rpiCamFps3">30 FPS</span>
+                        <span class="rpi-cam-status">Simulada</span>
+                        <span class="rpi-cam-fps" id="rpiCamFps3">Simulado</span>
                     </div>
                 </div>
             </div>
             <div class="rpi-log-section">
-                <h4>Log del Modelo AI</h4>
+                <h4>Log de Simulacion</h4>
                 <div class="rpi-log" id="rpiLog">
-                    <div class="rpi-log-entry">[INIT] Hailo-8L NPU inicializado</div>
-                    <div class="rpi-log-entry">[LOAD] YOLO11s INT8 cargado (13 TOPS)</div>
-                    <div class="rpi-log-entry">[READY] Pipeline listo — esperando frames</div>
+                    <div class="rpi-log-entry">[INIT] Monitor de simulacion inicializado</div>
+                    <div class="rpi-log-entry">[LOAD] Configuracion YOLOv8 (modo demo)</div>
+                    <div class="rpi-log-entry">[READY] Simulacion 3D lista</div>
                 </div>
             </div>
         </div>
@@ -416,150 +416,108 @@
         <button class="sidebar-close" id="sidebarClose">&times;</button>
         <div class="sidebar-content">
             <div class="sidebar-header">
-                <div class="project-badge">Samsung Innovation Campus</div>
+                <div class="project-badge">Samsung Innovation Campus · Alfredo Ramos Olivan</div>
                 <h2>Vision Computacional para Retail</h2>
-                <p class="sidebar-desc">Sistema de inventario automatico mediante camaras de seguridad PTZ/Domo y Raspberry Pi 5 con AI HAT. Deteccion de productos por IA con ensemble de ultima generacion.</p>
+                <p class="sidebar-desc">Demo interactiva en Three.js que simula una tienda con camaras y deteccion con YOLOv8. Los valores de telemetria y conteo en esta vista son simulados.</p>
             </div>
             <div class="info-section">
                 <h3>Objetivo</h3>
-                <p>Detectar, contar e identificar productos en estantes de tiendas retail usando camaras de seguridad CCTV conectadas a una Raspberry Pi 5 con Hailo-8L AI HAT. Las camaras toman fotos, la RPi procesa las imagenes, cuenta productos, actualiza el inventario y borra las imagenes procesadas.</p>
+                <p>Visualizar el flujo de deteccion, conteo e inventario de productos en estantes retail. El diseño contempla Raspberry Pi 5 como plataforma objetivo, mientras que el backend actual corre localmente con FastAPI y YOLOv8.</p>
             </div>
             <div class="info-section">
                 <h3>Arquitectura del Sistema</h3>
                 <div class="arch-diagram">
-                    <div class="arch-node arch-cam">Camaras PTZ/Domo</div>
+                    <div class="arch-node arch-cam">Camaras / Captura</div>
                     <div class="arch-arrow">&darr;</div>
-                    <div class="arch-node arch-rpi">Raspberry Pi 5 + AI HAT</div>
+                    <div class="arch-node arch-rpi">Preprocesamiento CLAHE</div>
                     <div class="arch-arrow">&darr;</div>
-                    <div class="arch-node arch-model">YOLO11s INT8 (Hailo NPU)</div>
+                    <div class="arch-node arch-model">YOLOv8n COCO + Mapeo Retail</div>
                     <div class="arch-arrow">&darr;</div>
                     <div class="arch-node arch-inv">Inventario + Alertas</div>
                 </div>
             </div>
             <div class="info-section">
-                <h3>Detector Ensemble (State-of-the-Art 2025-2026)</h3>
+                <h3>Pipeline en el Backend</h3>
                 <div class="pipeline-steps">
                     <div class="pipeline-step">
                         <span class="step-num">1</span>
                         <div>
-                            <strong>YOLO11x</strong>
-                            <small>Detector principal para objetos pequenos en estantes densos.</small>
+                            <strong>CLAHE + YOLOv8n</strong>
+                            <small>Mejora de contraste y deteccion con pesos preentrenados COCO.</small>
                         </div>
                     </div>
                     <div class="pipeline-step">
                         <span class="step-num">2</span>
                         <div>
-                            <strong>RT-DETR</strong>
-                            <small>Transformer para distinguir productos visualmente similares.</small>
+                            <strong>Mapeo COCO a Retail</strong>
+                            <small>Traduccion directa de clases detectadas a categorias de tienda.</small>
                         </div>
                     </div>
                     <div class="pipeline-step">
                         <span class="step-num">3</span>
                         <div>
-                            <strong>RF-DETR</strong>
-                            <small>Mejor trade-off velocidad/precision 2025.</small>
+                            <strong>EnsembleDetector (Opcional)</strong>
+                            <small>Fusion WBF multi-escala y ajuste geometrico con lineas de estante.</small>
                         </div>
                     </div>
                     <div class="pipeline-step">
                         <span class="step-num">4</span>
                         <div>
-                            <strong>WBF + Meta-Clasificador</strong>
-                            <small>Weighted Boxes Fusion con pesos dinamicos por modelo.</small>
-                        </div>
-                    </div>
-                    <div class="pipeline-step">
-                        <span class="step-num">5</span>
-                        <div>
-                            <strong>Post-procesamiento Shelf-Aware</strong>
-                            <small>Analisis geometrico de estantes y deteccion de zonas vacias.</small>
-                        </div>
-                    </div>
-                    <div class="pipeline-step">
-                        <span class="step-num">6</span>
-                        <div>
-                            <strong>Clustering + Regresion</strong>
-                            <small>K-Means por comportamiento de stock, RandomForest para cantidades.</small>
+                            <strong>Regresion + Clustering (Demo)</strong>
+                            <small>Modelos de stock y rotacion entrenados con datos sinteticos.</small>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="info-section">
-                <h3>Entrenamiento</h3>
+                <h3>Estado de Evaluacion</h3>
                 <div class="training-stats">
                     <div class="train-stat">
-                        <span class="train-num">130K+</span>
-                        <span class="train-label">Imagenes etiquetadas</span>
+                        <span class="train-num">YOLOv8n</span>
+                        <span class="train-label">Pesos COCO incluidos</span>
                     </div>
                     <div class="train-stat">
-                        <span class="train-num">300K+</span>
-                        <span class="train-label">Pseudo-labels CCTV</span>
+                        <span class="train-num">Demo</span>
+                        <span class="train-label">Entrenamiento sintetico</span>
                     </div>
                     <div class="train-stat">
-                        <span class="train-num">1280px</span>
-                        <span class="train-label">Resolucion de entrenamiento</span>
+                        <span class="train-num">Por medir</span>
+                        <span class="train-label">mAP y FPS reales</span>
                     </div>
                     <div class="train-stat">
-                        <span class="train-num">INT8</span>
-                        <span class="train-label">Quantizacion Edge</span>
-                    </div>
-                </div>
-            </div>
-            <div class="info-section">
-                <h3>Resultados</h3>
-                <div class="result-metrics">
-                    <div class="metric-row">
-                        <span>mAP Ensemble</span>
-                        <div class="metric-bar"><div class="metric-fill" style="width:98.5%"></div></div>
-                        <span class="metric-val">98.5%</span>
-                    </div>
-                    <div class="metric-row">
-                        <span>Recall</span>
-                        <div class="metric-bar"><div class="metric-fill fill-green" style="width:99.2%"></div></div>
-                        <span class="metric-val">99.2%</span>
-                    </div>
-                    <div class="metric-row">
-                        <span>Precision</span>
-                        <div class="metric-bar"><div class="metric-fill fill-purple" style="width:97.8%"></div></div>
-                        <span class="metric-val">97.8%</span>
-                    </div>
-                    <div class="metric-row">
-                        <span>F1 Score</span>
-                        <div class="metric-bar"><div class="metric-fill fill-orange" style="width:98.5%"></div></div>
-                        <span class="metric-val">98.5%</span>
+                        <span class="train-num">Simulado</span>
+                        <span class="train-label">Telemetria en esta UI</span>
                     </div>
                 </div>
             </div>
             <div class="info-section">
                 <h3>Tecnologias</h3>
                 <div class="tech-tags">
-                    <span class="tech-tag tag-ai">YOLO11x</span>
-                    <span class="tech-tag tag-ai">RT-DETR</span>
-                    <span class="tech-tag tag-ai">RF-DETR</span>
+                    <span class="tech-tag tag-ai">YOLOv8</span>
                     <span class="tech-tag tag-ai">WBF</span>
                     <span class="tech-tag tag-backend">Python</span>
                     <span class="tech-tag tag-backend">FastAPI</span>
                     <span class="tech-tag tag-backend">OpenCV</span>
                     <span class="tech-tag tag-frontend">Three.js</span>
-                    <span class="tech-tag tag-tools">RPi5 + Hailo</span>
                     <span class="tech-tag tag-tools">Docker</span>
                     <span class="tech-tag tag-tools">scikit-learn</span>
                 </div>
             </div>
             <div class="info-section">
-                <h3>Edge Computing</h3>
+                <h3>Alcance</h3>
                 <div class="model-cards">
                     <div class="model-card">
                         <div class="model-icon model-cloud">&#9729;</div>
                         <div>
-                            <strong>Cloud (GPU)</strong>
-                            <small>YOLO11x + RT-DETR + RF-DETR ensemble completo, ~2.5s por frame</small>
+                            <strong>Backend Local (CPU/GPU)</strong>
+                            <small>Inferencia con YOLOv8n via FastAPI. Sin benchmarks publicados.</small>
                         </div>
                     </div>
                     <div class="model-card">
                         <div class="model-icon model-edge">&#9889;</div>
                         <div>
-                            <strong>Edge (RPi5 + Hailo-8L)</strong>
-                            <small>YOLO11s/n INT8, 30 FPS en tiempo real o snapshots cada 5 min</small>
+                            <strong>Objetivo Edge (Raspberry Pi 5)</strong>
+                            <small>Integracion con NPU / aceleracion edge pendiente (no implementada aqui).</small>
                         </div>
                     </div>
                 </div>
@@ -572,12 +530,12 @@
         <div class="modal" id="modal">
             <button class="modal-close" id="modalClose">&times;</button>
             <div class="modal-header">
-                <h2 id="modalTitle">Estante — Deteccion AI</h2>
+                <h2 id="modalTitle">Estante — Simulacion YOLOv8</h2>
                 <div class="modal-badges" id="modalBadges">
-                    <span class="modal-badge badge-det">Detecciones: <strong id="modalDetCount">0</strong></span>
-                    <span class="modal-badge badge-conf">Confianza: <strong id="modalConf">0%</strong></span>
-                    <span class="modal-badge badge-time">Tiempo: <strong id="modalTime">0s</strong></span>
-                    <span class="modal-badge badge-model">Modelo: <strong id="modalModel">Ensemble</strong></span>
+                    <span class="modal-badge badge-det">Detecciones (sim.): <strong id="modalDetCount">0</strong></span>
+                    <span class="modal-badge badge-conf">Modo: <strong id="modalConf">Simulacion</strong></span>
+                    <span class="modal-badge badge-time">Tiempo: <strong id="modalTime">N/D</strong></span>
+                    <span class="modal-badge badge-model">Modelo: <strong id="modalModel">YOLOv8 (Sim.)</strong></span>
                 </div>
             </div>
             <div class="modal-body">
@@ -588,7 +546,7 @@
                                 <rect x="3" y="3" width="18" height="18" rx="2"/>
                                 <path d="M9 12l2 2 4-4"/>
                             </svg>
-                            Con Deteccion AI
+                            Vista Demo
                         </button>
                         <button class="comp-tab" data-tab="original" id="tabOriginal">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
@@ -607,15 +565,15 @@
                 <div class="modal-info-grid" id="modalInfoGrid">
                     <div class="modal-info-card">
                         <span class="info-label">Detector</span>
-                        <span class="info-value">YOLO11x + RT-DETR + RF-DETR</span>
+                        <span class="info-value">YOLOv8 (Simulacion)</span>
                     </div>
                     <div class="modal-info-card">
                         <span class="info-label">Resolucion</span>
                         <span class="info-value" id="modalRes">1280x720</span>
                     </div>
                     <div class="modal-info-card">
-                        <span class="info-label">Fusion</span>
-                        <span class="info-value">WBF + Meta-Clf</span>
+                        <span class="info-label">Clasificacion</span>
+                        <span class="info-value">Mapeo COCO a Retail</span>
                     </div>
                     <div class="modal-info-card">
                         <span class="info-label">Post-proceso</span>
