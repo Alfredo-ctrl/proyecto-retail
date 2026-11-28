@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Retail Vision AI</title>
-    <meta name="description" content="Sistema de inventario automatico por vision computacional con YOLO-World v2, Raspberry Pi 5 y AI HAT Hailo-8L.">
+    <meta name="description" content="Demo interactiva 3D con detecciones precalculadas de YOLOv8-World v2. Autor: Alfredo Ramos Olivan.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
@@ -36,7 +36,7 @@
             </div>
             <div>
                 <h1 class="top-title">Retail Vision AI</h1>
-                <p class="top-subtitle">YOLO-World v2 + Raspberry Pi 5 + Hailo-8L</p>
+                <p class="top-subtitle">Demo 3D — Detecciones YOLOv8-World v2</p>
             </div>
         </div>
         <div class="top-bar-center">
@@ -85,7 +85,7 @@
                 <div class="kpi-card"><span class="kpi-label">Productos Detectados</span><span class="kpi-value kpi-green" id="kpiTotal">0</span></div>
                 <div class="kpi-card"><span class="kpi-label">Clases Unicas</span><span class="kpi-value kpi-blue" id="kpiSkus">0</span></div>
                 <div class="kpi-card"><span class="kpi-label">Ocupacion Promedio</span><span class="kpi-value kpi-purple" id="kpiOcc">0%</span></div>
-                <div class="kpi-card"><span class="kpi-label">mAP YOLO-World v2</span><span class="kpi-value kpi-cyan" id="kpiMap">54.4%</span></div>
+                <div class="kpi-card"><span class="kpi-label">Modelo (JSON)</span><span class="kpi-value kpi-cyan" id="kpiMap">YOLOv8-World</span></div>
             </div>
             <div class="section-block">
                 <h4>Vistas de Camaras</h4>
@@ -99,7 +99,7 @@
             <div class="section-block">
                 <h4>Pipeline de Deteccion</h4>
                 <div class="ensemble-flow">
-                    <div class="ens-step"><div class="ens-icon ens-yolo">Y11</div><span>YOLO-World v2</span><small>mAP 54.4%</small></div>
+                    <div class="ens-step"><div class="ens-icon ens-yolo">YW</div><span>YOLOv8-World</span><small>Precalculado</small></div>
                     <div class="ens-arrow">&rarr;</div>
                     <div class="ens-step"><div class="ens-icon ens-nms">NMS</div><span>Non-Max</span><small>IoU 0.35</small></div>
                     <div class="ens-arrow">&rarr;</div>
@@ -129,12 +129,12 @@
         </div>
     </aside>
     <aside class="rpi-panel" id="rpiPanel">
-        <div class="panel-header"><h3>Raspberry Pi 5 + AI HAT</h3><button class="panel-close" id="rpiClose">&times;</button></div>
+        <div class="panel-header"><h3>Raspberry Pi 5 (Simulacion)</h3><button class="panel-close" id="rpiClose">&times;</button></div>
         <div class="panel-body">
             <div class="rpi-device-visual">
                 <div class="rpi-board">
                     <div class="rpi-chip"><span class="rpi-chip-label">BCM2712</span><div class="rpi-chip-glow"></div></div>
-                    <div class="rpi-hat"><span class="rpi-hat-label">Hailo-8L</span><div class="rpi-hat-led" id="rpiHatLed"></div></div>
+                    <div class="rpi-hat"><span class="rpi-hat-label">Edge Sim</span><div class="rpi-hat-led" id="rpiHatLed"></div></div>
                     <div class="rpi-ports"><div class="rpi-port rpi-eth"></div><div class="rpi-port rpi-usb"></div><div class="rpi-port rpi-usb"></div><div class="rpi-port rpi-hdmi"></div></div>
                     <div class="rpi-gpio"><div class="rpi-pin" id="rpiGpioLed"></div></div>
                 </div>
@@ -143,23 +143,23 @@
                 <div class="rpi-stat-card"><span class="rpi-stat-icon rpi-icon-cpu"></span><div><span class="rpi-stat-label">CPU</span><div class="rpi-stat-bar"><div class="rpi-stat-fill" id="rpiCpu" style="width:0%"></div></div><span class="rpi-stat-val" id="rpiCpuVal">0%</span></div></div>
                 <div class="rpi-stat-card"><span class="rpi-stat-icon rpi-icon-ram"></span><div><span class="rpi-stat-label">RAM</span><div class="rpi-stat-bar"><div class="rpi-stat-fill rpi-fill-blue" id="rpiRam" style="width:0%"></div></div><span class="rpi-stat-val" id="rpiRamVal">0%</span></div></div>
                 <div class="rpi-stat-card"><span class="rpi-stat-icon rpi-icon-temp"></span><div><span class="rpi-stat-label">Temp</span><div class="rpi-stat-bar"><div class="rpi-stat-fill rpi-fill-orange" id="rpiTemp" style="width:0%"></div></div><span class="rpi-stat-val" id="rpiTempVal">0C</span></div></div>
-                <div class="rpi-stat-card"><span class="rpi-stat-icon rpi-icon-npu"></span><div><span class="rpi-stat-label">NPU</span><div class="rpi-stat-bar"><div class="rpi-stat-fill rpi-fill-purple" id="rpiNpu" style="width:0%"></div></div><span class="rpi-stat-val" id="rpiNpuVal">0%</span></div></div>
+                <div class="rpi-stat-card"><span class="rpi-stat-icon rpi-icon-npu"></span><div><span class="rpi-stat-label">NPU (Sim)</span><div class="rpi-stat-bar"><div class="rpi-stat-fill rpi-fill-purple" id="rpiNpu" style="width:0%"></div></div><span class="rpi-stat-val" id="rpiNpuVal">0%</span></div></div>
             </div>
             <div class="section-block">
                 <h4>Conexiones de Camaras</h4>
                 <div class="rpi-cam-list" id="rpiCamList">
-                    <div class="rpi-cam-item"><div class="rpi-cam-dot rpi-cam-connected"></div><span class="rpi-cam-name">CAM-01 PTZ</span><span class="rpi-cam-status">Conectada</span><span class="rpi-cam-fps" id="rpiCamFps0">30 FPS</span></div>
-                    <div class="rpi-cam-item"><div class="rpi-cam-dot rpi-cam-connected"></div><span class="rpi-cam-name">CAM-02 Domo</span><span class="rpi-cam-status">Conectada</span><span class="rpi-cam-fps" id="rpiCamFps1">30 FPS</span></div>
-                    <div class="rpi-cam-item"><div class="rpi-cam-dot rpi-cam-connected"></div><span class="rpi-cam-name">CAM-03 PTZ</span><span class="rpi-cam-status">Conectada</span><span class="rpi-cam-fps" id="rpiCamFps2">30 FPS</span></div>
-                    <div class="rpi-cam-item"><div class="rpi-cam-dot rpi-cam-connected"></div><span class="rpi-cam-name">CAM-04 Domo</span><span class="rpi-cam-status">Conectada</span><span class="rpi-cam-fps" id="rpiCamFps3">30 FPS</span></div>
+                    <div class="rpi-cam-item"><div class="rpi-cam-dot rpi-cam-connected"></div><span class="rpi-cam-name">CAM-01 PTZ</span><span class="rpi-cam-status">Simulada</span><span class="rpi-cam-fps" id="rpiCamFps0">Simulado</span></div>
+                    <div class="rpi-cam-item"><div class="rpi-cam-dot rpi-cam-connected"></div><span class="rpi-cam-name">CAM-02 Domo</span><span class="rpi-cam-status">Simulada</span><span class="rpi-cam-fps" id="rpiCamFps1">Simulado</span></div>
+                    <div class="rpi-cam-item"><div class="rpi-cam-dot rpi-cam-connected"></div><span class="rpi-cam-name">CAM-03 PTZ</span><span class="rpi-cam-status">Simulada</span><span class="rpi-cam-fps" id="rpiCamFps2">Simulado</span></div>
+                    <div class="rpi-cam-item"><div class="rpi-cam-dot rpi-cam-connected"></div><span class="rpi-cam-name">CAM-04 Domo</span><span class="rpi-cam-status">Simulada</span><span class="rpi-cam-fps" id="rpiCamFps3">Simulado</span></div>
                 </div>
             </div>
             <div class="section-block">
-                <h4>Log del Modelo AI</h4>
+                <h4>Log de Simulacion</h4>
                 <div class="rpi-log" id="rpiLog">
-                    <div class="rpi-log-entry">[INIT] Hailo-8L NPU inicializado</div>
-                    <div class="rpi-log-entry">[LOAD] YOLO-World v2 cargado (13 TOPS)</div>
-                    <div class="rpi-log-entry">[READY] Pipeline listo</div>
+                    <div class="rpi-log-entry">[INIT] Panel de simulacion inicializado</div>
+                    <div class="rpi-log-entry">[LOAD] Datos reales cargados desde detection_data.json</div>
+                    <div class="rpi-log-entry">[READY] Demo 3D lista</div>
                 </div>
             </div>
         </div>
@@ -175,54 +175,54 @@
         <button class="sidebar-close" id="sidebarClose">&times;</button>
         <div class="sidebar-content">
             <div class="sidebar-header">
-                <div class="project-badge">Samsung Innovation Campus</div>
+                <div class="project-badge">Samsung Innovation Campus · Alfredo Ramos Olivan</div>
                 <h2>Vision Computacional para Retail</h2>
-                <p class="sidebar-desc">Sistema de inventario automatico mediante camaras de seguridad PTZ/Domo conectadas a una Raspberry Pi 5 con AI HAT (Hailo-8L). Deteccion de productos por IA con YOLO-World v2.</p>
+                <p class="sidebar-desc">Visualizacion 3D del inventario de estantes generada con detecciones reales precalculadas de YOLOv8-World v2 (`real_detect.py`). La telemetria edge es simulada en el navegador.</p>
             </div>
             <div class="info-section">
                 <h3>Objetivo</h3>
-                <p>Detectar, contar e identificar productos en estantes de tiendas retail usando camaras de seguridad CCTV conectadas a una Raspberry Pi 5 con Hailo-8L AI HAT. Las camaras toman fotos, la RPi procesa las imagenes, cuenta productos, actualiza el inventario y borra las imagenes procesadas.</p>
+                <p>Detectar y contar productos en imagenes de estantes usando YOLOv8-World v2 (`real_detect.py`) y visualizar los resultados en Three.js. El hardware edge Raspberry Pi 5 es parte del diseño objetivo del proyecto.</p>
             </div>
             <div class="info-section">
-                <h3>Arquitectura del Sistema</h3>
+                <h3>Arquitectura del Demo</h3>
                 <div class="arch-diagram">
-                    <div class="arch-node arch-cam">Camaras PTZ / Domo</div>
+                    <div class="arch-node arch-cam">Imagenes de Estantes (8 secciones)</div>
                     <div class="arch-arrow-down"></div>
-                    <div class="arch-node arch-rpi">Raspberry Pi 5 + AI HAT</div>
+                    <div class="arch-node arch-rpi">YOLOv8-World v2 (real_detect.py)</div>
                     <div class="arch-arrow-down"></div>
-                    <div class="arch-node arch-model">YOLO-World v2 (Hailo NPU 13 TOPS)</div>
+                    <div class="arch-node arch-model">JSON de Detecciones e Inventario</div>
                     <div class="arch-arrow-down"></div>
-                    <div class="arch-node arch-inv">Inventario + Alertas</div>
+                    <div class="arch-node arch-inv">Escena 3D Three.js + Alertas</div>
                 </div>
             </div>
             <div class="info-section">
                 <h3>Pipeline de Deteccion</h3>
                 <div class="pipeline-steps">
-                    <div class="pipeline-step"><span class="step-num">1</span><div><strong>YOLO-World v2</strong><small>Detector principal de ultima generacion. mAP 54.4% en COCO.</small></div></div>
-                    <div class="pipeline-step"><span class="step-num">2</span><div><strong>NMS + IoU Filtering</strong><small>Non-Maximum Suppression con IoU 0.35 para eliminar duplicados.</small></div></div>
-                    <div class="pipeline-step"><span class="step-num">3</span><div><strong>Post-procesamiento Shelf-Aware</strong><small>Analisis geometrico de estantes y deteccion de zonas vacias.</small></div></div>
-                    <div class="pipeline-step"><span class="step-num">4</span><div><strong>Actualizacion de Inventario</strong><small>Conteo automatico y alertas de stock bajo / agotado.</small></div></div>
+                    <div class="pipeline-step"><span class="step-num">1</span><div><strong>YOLOv8-World v2</strong><small>Deteccion open-vocabulary ejecutada con `real_detect.py` sobre las 8 imagenes del demo.</small></div></div>
+                    <div class="pipeline-step"><span class="step-num">2</span><div><strong>NMS + IoU Filtering</strong><small>Filtrado de cajas superpuestas durante la inferencia.</small></div></div>
+                    <div class="pipeline-step"><span class="step-num">3</span><div><strong>Mapeo a Catalogo</strong><small>Asignacion espacial por filas/columnas desde `shelf_products.json`.</small></div></div>
+                    <div class="pipeline-step"><span class="step-num">4</span><div><strong>Actualizacion de Inventario</strong><small>Conteo y alertas en `real_inventory.json`.</small></div></div>
                 </div>
             </div>
             <div class="info-section">
-                <h3>Dataset</h3>
+                <h3>Datos del Demo</h3>
                 <div class="training-stats">
-                    <div class="train-stat"><span class="train-num">11,743</span><span class="train-label">Imagenes SKU-110K</span></div>
-                    <div class="train-stat"><span class="train-num">1.7M+</span><span class="train-label">Bounding Boxes</span></div>
-                    <div class="train-stat"><span class="train-num">1280px</span><span class="train-label">Resolucion</span></div>
-                    <div class="train-stat"><span class="train-num">YOLO-World v2</span><span class="train-label">Modelo</span></div>
+                    <div class="train-stat"><span class="train-num">8</span><span class="train-label">Estantes con JSON</span></div>
+                    <div class="train-stat"><span class="train-num">Real</span><span class="train-label">Bboxes de real_detect.py</span></div>
+                    <div class="train-stat"><span class="train-num">1280px</span><span class="train-label">ImgSz de inferencia</span></div>
+                    <div class="train-stat"><span class="train-num">YOLOv8-World</span><span class="train-label">Modelo del JSON</span></div>
                 </div>
             </div>
             <div class="info-section">
                 <h3>Tecnologias</h3>
                 <div class="tech-tags">
-                    <span class="tech-tag tag-ai">YOLO-World v2</span>
+                    <span class="tech-tag tag-ai">YOLOv8-World v2</span>
                     <span class="tech-tag tag-ai">Ultralytics</span>
                     <span class="tech-tag tag-backend">Python</span>
                     <span class="tech-tag tag-backend">OpenCV</span>
                     <span class="tech-tag tag-backend">PyTorch</span>
                     <span class="tech-tag tag-frontend">Three.js</span>
-                    <span class="tech-tag tag-tools">RPi5 + Hailo</span>
+                    <span class="tech-tag tag-tools">FastAPI</span>
                     <span class="tech-tag tag-tools">Docker</span>
                 </div>
             </div>

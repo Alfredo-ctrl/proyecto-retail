@@ -56,7 +56,7 @@ async function fetchRealData() {
            if(realDetectionData[s.name]) {
                s.det = realDetectionData[s.name].total_detections;
                s.conf = Math.round(realDetectionData[s.name].avg_confidence * 100);
-               s.time = (Math.random() * 0.5 + 1.2).toFixed(1) + "s"; // Simulated inference time
+               s.time = "Precalculado";
            }
         });
 
@@ -176,8 +176,8 @@ html+='<div class="ai-metrics"><div class="ai-metric"><span class="ai-metric-val
 html+='<div class="ai-metric"><span class="ai-metric-val ai-val-blue">'+occ+'%</span><span class="ai-metric-label">Ocupacion general</span></div>';
 html+='<div class="ai-metric"><span class="ai-metric-val ai-val-green">'+okCount+'</span><span class="ai-metric-label">Productos OK</span></div>';
 html+='<div class="ai-metric"><span class="ai-metric-val ai-val-red">'+(lowCount+outCount)+'</span><span class="ai-metric-label">Requieren atencion</span></div></div></div>';
-html+='<div class="ai-section"><h4>Deteccion SKU-110k (Optimizada)</h4>';
-html+='<p class="ai-text">El modelo especializado <strong>SKU-110k</strong> ha procesado las 4 camaras activas detectando un total de <strong>'+totalUnits+' objetos</strong> (incluyendo estimaciones por profundidad para productos ocultos). Se utiliza un factor de compensacion matematica del 85% para productos de segunda linea.</p></div>';
+html+='<div class="ai-section"><h4>Deteccion YOLOv8-World v2 (Datos Reales)</h4>';
+html+='<p class="ai-text">Los archivos <code>detection_data.json</code> y <code>real_inventory.json</code> provienen de la ejecucion de <strong>YOLOv8-World v2</strong> sobre los 8 estantes del demo, registrando <strong>'+totalUnits+' unidades</strong> en total.</p></div>';
 if(critItems.length>0){
 html+='<div class="ai-section ai-section-alert"><h4>Productos Criticos</h4><ul class="ai-crit-list">';
 critItems.slice(0,8).forEach(function(item){
@@ -237,7 +237,7 @@ if(valEl)valEl.textContent=Math.round(e.v)+e.suffix;
 });
 for(var i=0;i<4;i++){
 var fpsEl=document.getElementById("rpiCamFps"+i);
-if(fpsEl)fpsEl.textContent=(28+Math.floor(Math.random()*5))+" FPS";
+if(fpsEl)fpsEl.textContent="Simulado";
 }
 var led=document.getElementById("rpiHatLed");
 if(led)led.classList.toggle("rpi-led-blink");
@@ -294,12 +294,12 @@ initInventory();updateInventoryUI();startContinuousScanning();updateAISummary();
 setInterval(updateRpiUI,2000);
 setInterval(function(){
 var msgs=[
-"[INFER] Frame procesado: "+(Math.floor(Math.random()*50)+10)+" detecciones, "+(0.8+Math.random()*1.2).toFixed(1)+"s",
-"[NPU] Throughput: "+(Math.floor(Math.random()*5)+10)+" TOPS activos",
-"[MEM] Buffer: "+(Math.floor(Math.random()*3)+1)+"/4 camaras procesadas",
-"[NET] Sync inventario: "+(Math.floor(Math.random()*20)+5)+" registros",
-"[TEMP] Core: "+Math.round(rpiStats.temp)+"C | Throttle: OFF",
-"[CAM] Reposicionando a estante "+SHELVES[Math.floor(Math.random()*8)].name
+"[SIM] Frame simulado en UI: "+(Math.floor(Math.random()*50)+10)+" objetos",
+"[SIM] Demo 3D activa con datos reales de detection_data.json",
+"[MEM] Buffer simulado: "+(Math.floor(Math.random()*3)+1)+"/4 camaras",
+"[NET] Inventario cargado desde real_inventory.json",
+"[TEMP] Temp simulada: "+Math.round(rpiStats.temp)+"C",
+"[CAM] Enfocado a estante "+SHELVES[Math.floor(Math.random()*8)].name
 ];
 addRpiLog(msgs[Math.floor(Math.random()*msgs.length)]);
 },5000);
@@ -518,7 +518,7 @@ document.getElementById("modalTitle").textContent=d.name+" | Deteccion AI";
 document.getElementById("modalDetCount").textContent=d.det;
 document.getElementById("modalConf").textContent=d.conf+"%";
 document.getElementById("modalTime").textContent=d.time;
-document.getElementById("modalModel").textContent="SKU-110k Optimized";
+document.getElementById("modalModel").textContent="YOLOv8-World v2";
 document.getElementById("modalRes").textContent=d.res;
 document.getElementById("modalImageDetected").src=d.imgDet;
 document.getElementById("modalImageOriginal").src=d.imgOrig;
