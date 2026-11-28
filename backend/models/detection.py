@@ -9,7 +9,6 @@ from dataclasses import dataclass, field
 from typing import List, Optional
 
 import numpy as np
-import yaml
 
 # Agregar directorio raiz al path
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -50,6 +49,7 @@ class ShelfDetector:
                          Si es None, usa config/config.yaml desde la raiz.
         """
         from ultralytics import YOLO
+        import yaml
 
         if config_path is None:
             config_path = os.path.join(ROOT_DIR, "config", "config.yaml")
