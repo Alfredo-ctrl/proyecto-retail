@@ -108,7 +108,7 @@ El directorio `SKU-110K/` **no forma parte de este repositorio** y aquí no se h
 
 ```bash
 git clone <url-del-repo>
-cd peoyecto-retail
+cd proyecto-retail
 python -m venv .venv
 source .venv/bin/activate      # Linux/Mac
 # .venv\Scripts\activate       # Windows
