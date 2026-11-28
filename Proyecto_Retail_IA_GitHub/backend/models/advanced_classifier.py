@@ -3,6 +3,7 @@ Advanced Product Classifier — Ensemble of CNN + ViT.
 Context-aware crops, multi-model fusion, confidence calibration.
 """
 
+import logging
 import os
 import sys
 from dataclasses import dataclass
@@ -10,6 +11,8 @@ from typing import List, Optional, Tuple
 
 import numpy as np
 import yaml
+
+logger = logging.getLogger(__name__)
 
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 if ROOT_DIR not in sys.path:
@@ -58,8 +61,8 @@ class ProductClassifierAdvanced:
                 effnet.classifier[1].in_features, self.num_classes
             )
             self.ensemble.append((effnet, 0.35))
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.warning("No se pudo inicializar EfficientNet-B0: %s", exc)
 
         # Model 3: MobileNetV3 (weight=0.25) — lightweight alternative to ViT
         try:
@@ -68,19 +71,29 @@ class ProductClassifierAdvanced:
                 mobilenet.classifier[3].in_features, self.num_classes
             )
             self.ensemble.append((mobilenet, 0.25))
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.warning("No se pudo inicializar MobileNetV3-Small: %s", exc)
 
         # Load trained weights if available
-        weights_path = os.path.join(ROOT_DIR, config["paths"]["classifier_weights"])
-        for model, _ in self.ensemble:
-            if os.path.exists(weights_path):
+        rel_weights = config.get("paths", {}).get("classifier_weights")
+        weights_path = os.path.join(ROOT_DIR, rel_weights) if rel_weights else ""
+        if weights_path and os.path.isfile(weights_path):
+            for model, _ in self.ensemble:
                 try:
                     state = torch.load(weights_path, map_location=self.device)
                     # Try loading; shape mismatch is expected between architectures
                     model.load_state_dict(state, strict=False)
-                except Exception:
-                    pass
+                except Exception as exc:
+                    logger.warning(
+                        "No se pudieron cargar pesos en %s (%s): %s",
+                        model.__class__.__name__,
+                        weights_path,
+                        exc,
+                    )
+        else:
+            logger.info("Sin pesos de clasificador entrenados (%s); usando base ImageNet.", rel_weights)
+
+        for model, _ in self.ensemble:
             model.to(self.device)
             model.eval()
 

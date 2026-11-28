@@ -93,8 +93,9 @@ class ProductClassifier:
         # NOTA: Aqui se cargan pesos finetuneados. Si no existen,
         # el modelo usara pesos de ImageNet + capa FC aleatoria.
         # Para produccion, entrenar con training/classification_train.py
-        weights_path = os.path.join(ROOT_DIR, config["paths"]["classifier_weights"])
-        if os.path.exists(weights_path):
+        rel_weights = config.get("paths", {}).get("classifier_weights")
+        weights_path = os.path.join(ROOT_DIR, rel_weights) if rel_weights else ""
+        if weights_path and os.path.isfile(weights_path):
             self.model.load_state_dict(torch.load(weights_path, map_location=self.device))
             print(f"[ProductClassifier] Pesos cargados: {weights_path}")
         else:
