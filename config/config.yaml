@@ -2,16 +2,18 @@
 
 # Rutas de datos y pesos
 paths:
-  yolo_weights: "data/weights/yolov8x.pt"
-  classifier_weights: "data/weights/classifier.pth"
+  yolo_weights: "data/weights/yolov8n.pt"
+  # No hay clasificador entrenado en el repo; el pipeline activo usa las clases
+  # de YOLO mapeadas a retail en backend/models/clahe_yolo_detector.py.
+  classifier_weights: null
   regressor_weights: "data/weights/regressor.joblib"
   clustering_weights: "data/weights/clustering.joblib"
   upload_folder: "data/raw/uploads"
   results_folder: "data/processed/results"
 
-# GodMode Detection (v3)
-godmode_detection:
-  model: "data/weights/yolov8x.pt"
+# CLAHE + YOLOv8 Detection (v3)
+clahe_yolo_detection:
+  model: "data/weights/yolov8n.pt"
   conf_threshold: 0.10
   iou_threshold: 0.45
   imgsz: 960
@@ -19,13 +21,13 @@ godmode_detection:
   clahe_enabled: true
   clahe_clip: 3.0
 
-# Deteccion avanzada (UltimateShelfDetector)
-ultimate_detection:
+# Deteccion multi-escala / ensemble (EnsembleDetector)
+ensemble_detection:
   quality_mode: "fast" # fast | balanced | maximum
 
   # Modelos del ensemble (se cargan todos)
   models:
-    - "data/weights/yolov8x.pt"
+    - "data/weights/yolov8n.pt"
 
   # Escalas de inferencia por modo
   scales: [640]
@@ -50,16 +52,18 @@ ultimate_detection:
   use_tta: false
   max_detections: 300
 
-# Deteccion legacy (ShelfDetector)
+# Deteccion basica (ShelfDetector)
 detection:
   confidence_threshold: 0.25
   iou_threshold: 0.45
   max_detections: 100
   image_size: 640
 
-# Clasificacion de productos
+# Clasificacion de productos (opcional, sin pesos entrenados en el repo)
 classification:
   num_classes: 8
+  # Placeholders de demo para ProductClassifier/training; hoy el pipeline activo
+  # clasifica mapeando clases COCO de YOLOv8 a categorias retail en clahe_yolo_detector.py.
   class_names:
     - "Cereal_A"
     - "Cereal_B"
@@ -72,7 +76,7 @@ classification:
   input_size: 224
   backbone: "ensemble" # ensemble: ResNet50 + EfficientNet + MobileNet
 
-# Regresion de stock
+# Regresion de stock (demo entrenada con datos sinteticos)
 regression:
   model_type: "ensemble" # ensemble: RF + GBM + XGBoost + LightGBM
   n_estimators: 100
@@ -88,7 +92,7 @@ regression:
     - "coverage_ratio"
     - "bbox_area_std"
 
-# Clustering
+# Clustering (demo entrenada con datos sinteticos)
 clustering:
   n_clusters: 3
   random_state: 42
@@ -106,6 +110,7 @@ clustering:
 api:
   host: "0.0.0.0"
   port: 5000
+  max_upload_mb: 10
   allowed_extensions:
     - "png"
     - "jpg"
