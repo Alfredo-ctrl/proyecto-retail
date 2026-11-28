@@ -202,7 +202,7 @@ document.addEventListener('DOMContentLoaded', () => {
       { left: '8%',  top: '70%' }, // Sec 0 - Cover
       { left: '78%', top: '15%' }, // Sec 1 - Overview
       { left: '8%',  top: '35%' }, // Sec 2 - YOLO
-      { left: '78%', top: '75%' }, // Sec 3 - Godmode
+      { left: '78%', top: '75%' }, // Sec 3 - CLAHE Detector
       { left: '10%', top: '75%' }, // Sec 4 - Ensemble
       { left: '78%', top: '25%' }, // Sec 5 - Bug fix
       { left: '80%', top: '70%' }, // Sec 6 - ML
@@ -339,16 +339,16 @@ document.addEventListener('DOMContentLoaded', () => {
     // Dialogo Mostrar helper
     function showSpeech(idx) {
         const dialogues = [
-          "¡Hola! Soy Bisontito. ¡Preparate para ver magia!", 
-          "¿Sabías que la Raspberry Pi 5 consume menos luz que un foco viejo?", 
-          "¡YOLOv8x es mi raza de modelo favorita! Super rapido y exacto.", 
-          "GodMode activado: ¡Nadie se esconde de nosotros!", 
-          "Tres mentes piensan mejor que una. ¡Por eso somos un equipo!", 
+          "¡Hola! Soy Bisontito. ¡Preparate para ver el proyecto!", 
+          "¿Sabías que una Raspberry Pi 5 consume menos luz que un foco viejo?", 
+          "¡YOLOv8n es ligero y facil de correr en local!", 
+          "Detector CLAHE activado: mejor contraste en estantes con sombra.", 
+          "Con WBF podemos combinar detecciones de varias escalas.", 
           "¡Bug aplastado! Ahora ya no confundo el jabón con la sopa.", 
-          "Clasificación, clustering... ¡Puro poder matemático!", 
-          "¡Me encanta el 3D! Cuidado con el mundo digital 🤖", 
-          "Las matemáticas nunca mienten. ¡Mira esa curva perfecta!", 
-          "¡Gracias por ver nuestra presentación! - Equipo Bisontitos 🦬♥" 
+          "Detección, regresión y clustering en un mismo flujo.", 
+          "¡Me encanta el 3D! Explora los estantes en Three.js.", 
+          "Resultados reales en la demo 3D y metricas formales pendientes.", 
+          "¡Gracias por ver nuestra presentación! - Alfredo Ramos Olivan / Bisontitos 🦬♥" 
         ];
 
         if (idx >= 0 && idx < dialogues.length) {

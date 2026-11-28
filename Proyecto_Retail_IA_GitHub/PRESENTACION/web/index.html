@@ -194,23 +194,22 @@
 <!-- ================= SECTION 1: OVERVIEW ================= -->
 <section id="sec-1">
   <div class="slide-content">
-    <span class="section-tag">Equipo Bisontitos</span>
+    <span class="section-tag">Equipo Bisontitos · Alfredo Ramos Olivan</span>
     <h2 class="section-title">Nuestro Proyecto</h2>
     <p class="section-text">
-      Creamos un sistema que usa <strong>camaras de vigilancia</strong> conectadas a una 
-      <strong>Raspberry Pi 5</strong> para contar automaticamente los productos en los estantes 
-      de una tienda. La IA ve los productos, los cuenta y actualiza el inventario sin que 
-      nadie tenga que hacerlo a mano.
+      Creamos un prototipo que usa <strong>vision computacional</strong> con <strong>YOLOv8</strong> y una 
+      <strong>API FastAPI</strong> para detectar productos en estantes de una tienda, estimar inventario 
+      y visualizar los resultados en una demo 3D interactiva.
     </p>
     <div class="stats-grid">
-      <div class="stat"><div class="stat-val">4</div><div class="stat-lbl">Camaras</div></div>
-      <div class="stat"><div class="stat-val">30 FPS</div><div class="stat-lbl">Tiempo Real</div></div>
-      <div class="stat"><div class="stat-val">13 TOPS</div><div class="stat-lbl">Poder de IA</div></div>
-      <div class="stat"><div class="stat-val">98.5%</div><div class="stat-lbl">Precision</div></div>
+      <div class="stat"><div class="stat-val">4</div><div class="stat-lbl">Camaras (Demo)</div></div>
+      <div class="stat"><div class="stat-val">RPi 5</div><div class="stat-lbl">Hardware Objetivo</div></div>
+      <div class="stat"><div class="stat-val">YOLOv8</div><div class="stat-lbl">Deteccion COCO</div></div>
+      <div class="stat"><div class="stat-val">FastAPI</div><div class="stat-lbl">Backend REST</div></div>
     </div>
     <div class="card">
       <div class="card-title">Como funciona paso a paso</div>
-      <div class="card-text">Las camaras toman fotos de los estantes. La Raspberry Pi analiza cada foto con inteligencia artificial, detecta cada producto, los cuenta, y si hay pocos, manda una alerta para que los repongan. Todo en tiempo real y sin necesidad de internet.</div>
+      <div class="card-text">Las imagenes de los estantes pasan por preprocesamiento CLAHE, se analizan con YOLOv8 preentrenado en COCO mapeado a categorias retail y se calcula ocupacion e inventario estimado. Los scripts edge no tienen medicion de FPS publicada en este repositorio.</div>
     </div>
   </div>
 </section>
@@ -222,41 +221,41 @@
     <span class="section-tag">Cambio Importante</span>
     <h2 class="section-title">Migracion del Modelo de IA</h2>
     <p class="section-text">
-      Cambiamos el "cerebro" de nuestro sistema. Antes usabamos dos modelos que no eran 
-      compatibles con nuestro hardware. Ahora usamos <strong>YOLOv8x</strong>, que funciona 
-      perfecto con la Raspberry Pi y su chip de IA Hailo-8L.
+      Simplificamos la arquitectura de deteccion. Probamos modelos experimentales de vocabulario abierto 
+      y optamos por <strong>YOLOv8</strong> para el backend principal, buscando compatibilidad futura con 
+      hardware embebido como Raspberry Pi 5.
     </p>
     <div class="vs-container">
       <div class="vs-box old">
         <div class="vs-label">Antes</div>
-        <div class="vs-value">YOLO v11</div>
-        <div class="vs-detail">+ YOLO-World v2</div>
-        <div class="vs-detail">No compatible con Hailo-8L</div>
+        <div class="vs-value">Pruebas iniciales</div>
+        <div class="vs-detail">YOLO-World v2</div>
+        <div class="vs-detail">Mas pesado para edge</div>
       </div>
       <div class="vs-arrow">&#10140;</div>
       <div class="vs-box new">
         <div class="vs-label">Ahora</div>
-        <div class="vs-value">YOLOv8x</div>
-        <div class="vs-detail">Compatible con todo</div>
-        <div class="vs-detail">96.8% precision</div>
+        <div class="vs-value">YOLOv8n</div>
+        <div class="vs-detail">Preentrenado en COCO</div>
+        <div class="vs-detail">Sin benchmark medido aun</div>
       </div>
     </div>
     <div class="card orange">
       <div class="card-title">Por que cambiamos</div>
-      <div class="card-text">Los modelos anteriores no podian convertirse al formato INT8 que necesita el chip Hailo-8L de la Raspberry Pi. YOLOv8x si puede hacerlo, y ademas tiene una comunidad enorme que lo soporta.</div>
+      <div class="card-text">Buscamos un pipeline mas ligero que pueda ejecutarse en local con FastAPI y prepararse en el futuro para despliegues edge en Raspberry Pi 5. La integracion de aceleracion por hardware queda como trabajo futuro.</div>
     </div>
   </div>
 </section>
 
 
-<!-- ================= SECTION 3: GODMODE DETECTOR ================= -->
+<!-- ================= SECTION 3: CLAHE DETECTOR ================= -->
 <section id="sec-3">
   <div class="slide-content">
-    <span class="section-tag">Deteccion Maxima</span>
-    <h2 class="section-title">GodMode Detector v3.0</h2>
+    <span class="section-tag">Deteccion en Estantes</span>
+    <h2 class="section-title">Detector CLAHE + YOLOv8</h2>
     <p class="section-text">
-      Creamos un sistema que detecta <strong>absolutamente todos los productos</strong> en el 
-      estante, incluso los que estan en sombra o mal iluminados. Funciona en 4 pasos:
+      Implementamos un pipeline para mejorar la visibilidad de los productos en 
+      el estante, incluso en zonas con sombra o baja iluminacion. Funciona en 4 pasos:
     </p>
     <div class="pipeline">
       <div class="pipe-step">
@@ -270,7 +269,7 @@
         <div class="pipe-num blue">2</div>
         <div class="pipe-info">
           <h4>Deteccion en Alta Resolucion</h4>
-          <p>Analiza la imagen a 960 pixeles con sensibilidad al maximo para no perder ningun producto.</p>
+          <p>Analiza la imagen a 960 pixeles con umbral de confianza bajo para capturar mas objetos.</p>
         </div>
       </div>
       <div class="pipe-step">
@@ -284,7 +283,7 @@
         <div class="pipe-num orange">4</div>
         <div class="pipe-info">
           <h4>Analisis del Estante</h4>
-          <p>Calcula cuanto espacio ocupa cada producto, detecta zonas vacias y genera alertas.</p>
+          <p>Calcula cuanto espacio ocupa cada producto y genera alertas de reposicion.</p>
         </div>
       </div>
     </div>
@@ -295,22 +294,22 @@
 <!-- ================= SECTION 4: ENSEMBLE ================= -->
 <section id="sec-4">
   <div class="slide-content">
-    <span class="section-tag">Maxima Precision</span>
-    <h2 class="section-title">3 Modelos Trabajando Juntos</h2>
+    <span class="section-tag">Arquitectura Experimental</span>
+    <h2 class="section-title">Deteccion Multi-Escala y WBF</h2>
     <p class="section-text">
-      En vez de confiar en un solo modelo, usamos <strong>tres modelos diferentes</strong> 
-      y combinamos sus respuestas. Es como pedir tres opiniones de expertos y quedarse 
-      con la mejor respuesta.
+      Ademas del detector principal, incluimos un modulo experimental (<strong>EnsembleDetector</strong>) 
+      capaz de combinar predicciones a distintas escalas y recortes del estante mediante 
+      <strong>Weighted Boxes Fusion (WBF)</strong>.
     </p>
     <div class="stats-grid">
-      <div class="stat"><div class="stat-val" style="color:#2980B9">96.8%</div><div class="stat-lbl">YOLO11x</div></div>
-      <div class="stat"><div class="stat-val" style="color:#E74C3C">95.2%</div><div class="stat-lbl">RT-DETR</div></div>
-      <div class="stat"><div class="stat-val" style="color:#27AE60">97.1%</div><div class="stat-lbl">RF-DETR</div></div>
-      <div class="stat"><div class="stat-val" style="color:#F1C40F">98.5%</div><div class="stat-lbl">Combinados</div></div>
+      <div class="stat"><div class="stat-val" style="color:#2980B9">YOLOv8n</div><div class="stat-lbl">Base COCO</div></div>
+      <div class="stat"><div class="stat-val" style="color:#E74C3C">Multi-escala</div><div class="stat-lbl">640 / 960 / 1280</div></div>
+      <div class="stat"><div class="stat-val" style="color:#27AE60">WBF</div><div class="stat-lbl">Fusion de cajas</div></div>
+      <div class="stat"><div class="stat-val" style="color:#F1C40F">Por medir</div><div class="stat-lbl">Sin mAP evaluado</div></div>
     </div>
     <div class="card blue">
       <div class="card-title">Weighted Boxes Fusion (WBF)</div>
-      <div class="card-text">Toma las detecciones de los 3 modelos y las combina. Si dos modelos ven el mismo producto, sube la confianza. Si solo uno lo ve, lo revisa con mas cuidado. Resultado: 98.5% de precision en estantes llenos.</div>
+      <div class="card-text">Combina detecciones generadas por secciones o multiples escalas y aplica analisis geometrico de lineas de estante. Al no contar con un conjunto de validacion retail etiquetado en el repo, no se reportan cifras de mAP.</div>
     </div>
   </div>
 </section>
@@ -335,12 +334,12 @@
       <div class="vs-box new">
         <div class="vs-label">La Solucion</div>
         <div class="vs-value" style="font-size:1.1rem">Clases de YOLO directas</div>
-        <div class="vs-detail">Ya estan bien entrenadas</div>
+        <div class="vs-detail">Mapeo COCO a retail mexicano</div>
       </div>
     </div>
     <div class="card green">
       <div class="card-title">Que aprendimos</div>
-      <div class="card-text">YOLO ya sabe distinguir entre una botella, una caja y una bolsa. No necesitabamos un segundo modelo. Simplemente traducimos "bottle" a "Botella/Bebida", "book" a "Caja/Cereal", etc. Problema resuelto.</div>
+      <div class="card-text">YOLO ya sabe distinguir entre una botella, una caja y una fruta. No necesitabamos un segundo modelo sin entrenar. Simplemente traducimos "bottle" a "Botella/Bebida", "book" a "Caja/Cereal", etc. Problema resuelto.</div>
     </div>
   </div>
 </section>
@@ -352,22 +351,22 @@
     <span class="section-tag">Machine Learning</span>
     <h2 class="section-title">Requerimiento Especial</h2>
     <p class="section-text">
-      ¿En qué parte exacta del proyecto aplicamos Clasificación, Regresión y Clustering? Aquí están los 3 puntos clave:
+      ¿En qué parte exacta del proyecto aplicamos Detección, Regresión y Clustering? Aquí están los 3 puntos clave:
     </p>
 
     <div class="card blue" style="margin-bottom:12px;">
-      <div class="card-title">1. Clasificacion (YOLOv8x)</div>
-      <div class="card-text"><strong>¿Dónde se usa?</strong> En las <strong>cámaras y la IA (Raspberry Pi)</strong>. Es el algoritmo encargado de <em>diferenciar</em> un producto de otro basándose en las imágenes. Sabe cómo clasificar visualmente si esa forma verde en el estante es una lata de crema o una bolsa de papas.</div>
+      <div class="card-title">1. Deteccion y Mapeo (YOLOv8n)</div>
+      <div class="card-text"><strong>¿Dónde se usa?</strong> En el <strong>backend de inferencia</strong>. Detecta los objetos con pesos preentrenados de COCO y los traduce a categorías de retail mediante un mapeo propio en Python.</div>
     </div>
 
     <div class="card" style="margin-bottom:12px;">
-      <div class="card-title">2. Regresion (Random Forest / XGBoost)</div>
-      <div class="card-text"><strong>¿Dónde se usa?</strong> En el <strong>motor de inventario oculto</strong>. Como la visión artificial solo ve la "cara" del producto, usamos modelos de regresión a partir del tamaño y sombra para "adivinar matemáticamente" el número exacto del stock apilado hacia el fondo.</div>
+      <div class="card-title">2. Regresion (Random Forest — Demo Sintetica)</div>
+      <div class="card-text"><strong>¿Dónde se usa?</strong> En la estimación del stock a partir del conteo y geometría de cajas detectadas. El modelo incluido está entrenado con <strong>datos sintéticos</strong> para demostrar el flujo completo.</div>
     </div>
 
     <div class="card orange" style="margin-bottom:10px;">
-      <div class="card-title">3. Clustering (K-Means)</div>
-      <div class="card-text" style="padding-bottom:10px;"><strong>¿Dónde se usa?</strong> En el <strong>sistema de alertas de ventas</strong>. Después de tener todo el inventario de días, este algoritmo agrupa los productos automáticamente según su nivel de ventas para dar consejos (clusters):</div>
+      <div class="card-title">3. Clustering (K-Means — Demo Sintetica)</div>
+      <div class="card-text" style="padding-bottom:10px;"><strong>¿Dónde se usa?</strong> En la agrupación de productos por comportamiento simulado de rotación para sugerir prioridades (clusters):</div>
     </div>
     <div class="cluster-row" style="margin-bottom:8px;">
       <span class="cdot r"></span>
@@ -397,8 +396,8 @@
     </p>
     <div class="stats-grid">
       <div class="stat"><div class="stat-val">3D</div><div class="stat-lbl">Three.js</div></div>
-      <div class="stat"><div class="stat-val">RPi 5</div><div class="stat-lbl">Edge Computing</div></div>
-      <div class="stat"><div class="stat-val">INT8</div><div class="stat-lbl">Modelo Comprimido</div></div>
+      <div class="stat"><div class="stat-val">FastAPI</div><div class="stat-lbl">API Backend</div></div>
+      <div class="stat"><div class="stat-val">RPi 5</div><div class="stat-lbl">Objetivo Edge</div></div>
     </div>
     <div class="inline-img" style="text-align:center; box-shadow:none; background:transparent;">
       <!-- Custom SVG Raspberry Pi -->
@@ -440,45 +439,39 @@
       </svg>
     </div>
     <div class="card blue">
-      <div class="card-title">Raspberry Pi 5 + Hailo-8L AI HAT</div>
-      <div class="card-text">El chip Hailo-8L tiene 13 TOPS de poder de procesamiento. El modelo YOLO esta comprimido a formato INT8 y se ejecuta directamente en el chip, analizando video a 30 FPS sin internet.</div>
+      <div class="card-title">Arquitectura Edge (Objetivo de Diseño)</div>
+      <div class="card-text">El diseño del proyecto contempla una Raspberry Pi 5 como nodo local. En este repositorio la inferencia corre en Python/PyTorch y la integración con hardware NPU queda pendiente como fase siguiente.</div>
     </div>
     <div class="card">
-      <div class="card-title">Dataset SKU-110K</div>
-      <div class="card-text">Entrenamos con mas de 11,000 imagenes reales de estantes con 1.7 millones de productos anotados. Es uno de los datasets de retail mas grandes del mundo.</div>
+      <div class="card-title">Dataset SKU-110K (Trabajo Futuro)</div>
+      <div class="card-text">El README incluye referencias de descarga para el dataset publico SKU-110K; el entrenamiento sobre ese dataset no se ha ejecutado en este repositorio y los scripts incluidos usan datos sinteticos de demo.</div>
     </div>
   </div>
 </section>
 
 
-<!-- ================= SECTION 8: METRICS & GRAPHS ================= -->
+<!-- ================= SECTION 8: PIPELINE & DEMO STATUS ================= -->
 <section id="sec-8">
   <div class="slide-content">
-    <span class="section-tag">Entrenamiento Real</span>
-    <h2 class="section-title">Evolución y Seguridad del Modelo</h2>
+    <span class="section-tag">Estado Actual</span>
+    <h2 class="section-title">Qué Hace Hoy el Repositorio</h2>
     <p class="section-text">
-      ¿Cómo confirmamos que la IA va por buen camino? Durante el entrenamiento con nuestro
-      dataset SKU-110K, evaluamos continuamente sus tasas de acierto y confiabilidad analizando sus curvas de aprendizaje y certeza.
+      Sin metricas simuladas ni graficas sinteticas: el proyecto cuenta con deteccion funcional sobre imagenes reales en la demo 3D y un backend REST listo para pruebas locales.
     </p>
 
-    <!-- Graphs Container -->
     <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin-top: 10px;">
       
-      <!-- Graph 1 -->
-      <div class="card" style="flex: 1; min-width: 300px; padding: 10px;">
-        <div class="card-title" style="font-size: 1rem; text-align: center;">Progreso de Aprendizaje</div>
-        <img src="images/training_progress.png" alt="Curva de Entrenamiento" style="width: 100%; border-radius: 8px;">
-        <p class="card-text" style="font-size: 0.85rem; margin-top: 8px;">
-          <strong>Avances:</strong> A lo largo de las épocas, el modelo aumenta rápidamente su nivel de detección (mAP), estabilizándose por encima del 98% en las versiones finales, aprendiendo a ver todos los items posibles.
+      <div class="card" style="flex: 1; min-width: 300px; padding: 18px;">
+        <div class="card-title" style="font-size: 1rem;">Demo 3D con Detecciones Precalculadas</div>
+        <p class="card-text" style="font-size: 0.9rem; margin-top: 8px;">
+          El script <code>real_detect.py</code> ejecuta YOLOv8-World v2 sobre 8 imagenes de estantes y guarda las detecciones reales en <code>detection_data.json</code> y <code>real_inventory.json</code> para visualizarlas en Three.js.
         </p>
       </div>
 
-      <!-- Graph 2 -->
-      <div class="card orange" style="flex: 1; min-width: 300px; padding: 10px;">
-        <div class="card-title" style="font-size: 1rem; text-align: center;">Seguridad de Detección</div>
-        <img src="images/confidence_curve.png" alt="Curva de Confianza vs Recall" style="width: 100%; border-radius: 8px;">
-        <p class="card-text" style="font-size: 0.85rem; margin-top: 8px;">
-          <strong>Certeza Máxima:</strong> La curva muestra un "Recall" altísimo con nuestro umbral óptimo (0.42). Esto significa que <em>no se pierde de ver casi ningún producto (recall)</em> aunque le subamos la certeza requerida.
+      <div class="card orange" style="flex: 1; min-width: 300px; padding: 18px;">
+        <div class="card-title" style="font-size: 1rem;">Evaluación Formal Pendiente</div>
+        <p class="card-text" style="font-size: 0.9rem; margin-top: 8px;">
+          El backend usa <strong>YOLOv8n</strong> preentrenado en COCO con mapeo a retail mexicano. Las curvas de mAP, precision y FPS reales requieren etiquetar un conjunto propio de validacion en tienda.
         </p>
       </div>
       
@@ -490,15 +483,15 @@
 <!-- ================= SECTION 9: CONCLUSION ================= -->
 <section id="sec-9">
   <div class="footer-card">
-    <p class="footer-team">Equipo Bisontitos</p>
+    <p class="footer-team">Alfredo Ramos Olivan — Equipo Bisontitos</p>
     <p class="footer-sub">Samsung Innovation Campus 2026</p>
     <br>
     <p class="section-text" style="text-align:center;max-width:480px;margin:0 auto; font-size: 1.2rem; font-weight: 500; font-style: italic; line-height: 1.5;">
       "Demostramos que la tecnología no siempre se trata de inventar algo nuevo, sino de aplicar la tecnología donde realmente importa."
     </p>
     <div class="stats-grid" style="max-width:400px;margin:24px auto 0;">
-      <div class="stat"><div class="stat-val">98.5%</div><div class="stat-lbl">Precision</div></div>
-      <div class="stat"><div class="stat-val">30</div><div class="stat-lbl">FPS</div></div>
+      <div class="stat"><div class="stat-val">YOLOv8</div><div class="stat-lbl">Deteccion COCO</div></div>
+      <div class="stat"><div class="stat-val">Three.js</div><div class="stat-lbl">Demo 3D</div></div>
     </div>
   </div>
 </section>
