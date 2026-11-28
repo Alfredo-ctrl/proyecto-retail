@@ -38,6 +38,8 @@ def preprocess_image(raw_bytes: bytes) -> np.ndarray:
     Raises:
         ValueError: Si la imagen no se puede decodificar.
     """
+    if not raw_bytes:
+        raise ValueError("No se pudo decodificar la imagen: buffer vacio.")
     nparr = np.frombuffer(raw_bytes, np.uint8)
     image = cv2.imdecode(nparr, cv2.IMREAD_COLOR)
     if image is None:

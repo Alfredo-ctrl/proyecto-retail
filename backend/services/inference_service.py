@@ -1,11 +1,11 @@
 """
 
-GodMode Inference Service — Pipeline de Inferencia v3.0
+CLAHE + YOLOv8 Inference Service — Pipeline de Inferencia v3.0
 Samsung Innovation Campus
 
 
 Pipeline:
-  1. GodModeShelfDetector (YOLO @ 960px, CLAHE, conf=0.10)
+  1. ClaheYoloDetector (YOLO @ 960px, CLAHE, conf=0.10)
   2. YOLO class names mapeados a retail (NO clasificador separado)
   3. Regresion de stock (ensemble o fallback)
   4. Clustering de comportamiento (KMeans++)
@@ -29,7 +29,7 @@ ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 
-from backend.models.godmode_detector import GodModeShelfDetector
+from backend.models.clahe_yolo_detector import ClaheYoloDetector
 from backend.models.detection import Detection
 from backend.services.postprocessing import (
     build_response_v3,
@@ -43,12 +43,12 @@ import yaml
 
 class InferenceService:
     """
-    GodMode inference — maximum detection with correct classification.
+    CLAHE + YOLOv8 inference — detection with COCO-to-retail mapping.
     """
 
     def __init__(self, config_path: Optional[str] = None) -> None:
         print("=" * 60)
-        print("  Inicializando Pipeline GodMode v3.0")
+        print("  Inicializando Pipeline CLAHE + YOLOv8 v3.0")
         print("=" * 60)
 
         self.config_path = config_path
@@ -57,9 +57,9 @@ class InferenceService:
         with open(config_path, "r", encoding="utf-8") as f:
             self.config = yaml.safe_load(f)
 
-        # 1. GodMode Detector
-        print("\n[1/3] Cargando GodModeShelfDetector...")
-        self.detector = GodModeShelfDetector(config_path)
+        # 1. CLAHE + YOLO Detector
+        print("\n[1/3] Cargando ClaheYoloDetector...")
+        self.detector = ClaheYoloDetector(config_path)
 
         # 2. Regressor (load legacy model if available)
         print("\n[2/3] Cargando regresor de stock...")
@@ -98,14 +98,14 @@ class InferenceService:
             print(f"  Clustering no disponible: {e}")
 
         print("\n" + "=" * 60)
-        print("  Pipeline GodMode v3.0 LISTO")
+        print("  Pipeline CLAHE + YOLOv8 v3.0 LISTO")
         print("=" * 60)
 
     def run_pipeline(self, image_bytes: bytes) -> Dict[str, Any]:
         """
         Pipeline completo:
           1. Decode + preprocess
-          2. GodMode detect (YOLO @ 960, CLAHE, retail mapping)
+          2. CLAHE + YOLOv8 detect (YOLO @ 960, CLAHE, retail mapping)
           3. Group by SKU + estimate quantities
           4. Assign clusters
           5. Calculate shelf metrics
