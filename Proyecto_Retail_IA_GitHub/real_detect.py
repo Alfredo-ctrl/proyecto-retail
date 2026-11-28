@@ -16,14 +16,19 @@ CATALOG_PATH = os.path.join(ROOT, "3d-demo", "shelf_products.json")
 DATA_OUT = os.path.join(ROOT, "3d-demo", "detection_data.json")
 INVENTORY_OUT = os.path.join(ROOT, "3d-demo", "real_inventory.json")
 MODEL_PATH = os.path.join(ROOT, "yolov8x-worldv2.pt")
+# Nota: yolov8x-worldv2.pt no esta incluido en el repo por su tamano.
+# Colocalo en la raiz junto a este script o deja que Ultralytics lo descargue al ejecutar.
 
 # ---- Load catalog ----
 with open(CATALOG_PATH, "r", encoding="utf-8") as f:
     catalog = json.load(f)
 
 # ---- Load model ----
-print(f"[INIT] Loading YOLOv8-World from {MODEL_PATH}...")
-model = YOLO(MODEL_PATH)
+model_source = MODEL_PATH if os.path.exists(MODEL_PATH) else "yolov8x-worldv2.pt"
+if not os.path.exists(MODEL_PATH):
+    print(f"[INFO] {MODEL_PATH} no encontrado; Ultralytics intentara descargar 'yolov8x-worldv2.pt'.")
+print(f"[INIT] Loading YOLOv8-World from {model_source}...")
+model = YOLO(model_source)
 
 # ---- Detection classes per category ----
 # YOLOv8-World uses open-vocabulary detection with text prompts.

@@ -1,171 +1,141 @@
-# Retail Vision AI — Inventario Automatico por Vision Computacional
+# Retail Vision AI — Inventario de Estantes por Visión Computacional
 
-Sistema de inventario automatico para tiendas retail usando camaras de vigilancia PTZ/Domo conectadas a una **Raspberry Pi 5 con AI HAT (Hailo-8L)**. Las camaras capturan imagenes, la Raspberry Pi las procesa con modelos de vision computacional, cuenta productos y actualiza el inventario automaticamente.
+Prototipo académico de visión computacional para auditoría de estantes en tiendas retail, desarrollado originalmente para **Samsung Innovation Campus** (Equipo Bisontitos).
 
----
+## Qué hace hoy el proyecto
 
-## Demo Interactivo 3D
+1. **API REST con FastAPI (`backend/app.py`)**:
+   - Recibe una imagen de estante en `POST /api/infer` (valida extensión, `content-type: image/*`, magic bytes y límite de 10 MB).
+   - Ejecuta `InferenceService` con `ClaheYoloDetector` (`backend/models/clahe_yolo_detector.py`): mejora de contraste **CLAHE** + **YOLOv8n** preentrenado en COCO (`data/weights/yolov8n.pt`) + mapeo manual de clases COCO a categorías de retail mexicano (`COCO_TO_RETAIL`).
+   - Calcula ocupación del estante, estimación de unidades con el regresor (`data/weights/regressor.joblib`), agrupación por rotación (`data/weights/clustering.joblib`) y devuelve la imagen anotada en base64.
+2. **Clasificador opcional sin entrenar**:
+   - `config/config.yaml` no incluye pesos entrenados para `ProductClassifier` (`classifier_weights: null`) y sus etiquetas `Cereal_A`/`Bebida_A` son placeholders de demo. Por eso el pipeline activo usa directamente las clases detectadas por YOLOv8n mapeadas a retail.
+3. **Detector multi-escala experimental (`backend/models/ensemble_detector.py`)**:
+   - Implementa `EnsembleDetector` con fusión **WBF (Weighted Boxes Fusion)** y refinamiento geométrico por líneas de estante (`backend/services/shelf_analysis.py`).
+4. **Demo 3D interactivo en Three.js**:
+   - `Proyecto_Retail_IA_GitHub/3d-demo/`: versión extendida con datos precalculados por `real_detect.py` usando **YOLOv8-World v2** (`detection_data.json`, `real_inventory.json`, `shelf_products.json`) sobre 8 estantes.
+   - `3d-demo/` (raíz): simulación visual standalone en el navegador.
+5. **Presentación y reporte académico**:
+   - `Proyecto_Retail_IA_GitHub/PRESENTACION/web/`: presentación interactiva del proyecto.
+   - `Proyecto_Retail_IA_GitHub/reporte_proyecto.tex`: reporte técnico en LaTeX.
 
-El directorio `3d-demo/` contiene un demo interactivo standalone que simula una tienda de conveniencia completa:
-
-- **Tienda 3D** con 8 secciones de estantes y productos realistas
-- **4 Camaras estrategicas** (PTZ y Domo) con beams de cobertura visual
-- **Pipeline AI Ensemble**: YOLO11x + RT-DETR + RF-DETR con WBF
-- **Inventario en tiempo real** con escaneo continuo y alertas de stock
-- **Panel Raspberry Pi** con CPU, RAM, temperatura, NPU y log de AI
-- **Dashboard** con KPIs, feeds de camaras y pipeline de deteccion
-- **Simulacion de escaneo** con progreso por camara
-
-### Abrir el Demo
-
-Simplemente abrir `3d-demo/index.html` en un navegador moderno (Chrome, Edge, Firefox).
+> **Nota de alcance:** En este repositorio no hay benchmarks medidos de mAP, precisión ni FPS, ni código integrado para NPU edge (la Raspberry Pi 5 se documenta como plataforma objetivo del diseño).
 
 ---
 
 ## Estructura del Proyecto
 
+Actualmente el repositorio conserva una copia principal en raíz y el contenido extendido dentro de `Proyecto_Retail_IA_GitHub/`:
+
 ```
-Proyecto_Retail_IA/
-├── 3d-demo/                       # Demo interactivo 3D (standalone)
-│   ├── index.html                 # Interfaz principal
-│   ├── styles.css                 # Estilos (dark glassmorphism)
-│   ├── app.js                     # Motor 3D + inventario + RPi sim
-│   └── images/                    # Assets visuales de estantes
+.
 ├── backend/
-│   ├── app.py                     # API FastAPI
+│   ├── app.py                             # API FastAPI (/api/health, /api/infer)
 │   ├── models/
-│   │   ├── detection.py           # ShelfDetector (YOLOv8)
-│   │   ├── classification.py      # ProductClassifier (ResNet18)
-│   │   ├── regression.py          # StockRegressor (RandomForest)
-│   │   ├── clustering.py          # SKUClustering (K-Means)
-│   │   └── ...                    # Modelos avanzados
+│   │   ├── clahe_yolo_detector.py         # ClaheYoloDetector (CLAHE + YOLOv8n + mapeo retail)
+│   │   ├── ensemble_detector.py           # EnsembleDetector (WBF + multi-escala + shelf-aware)
+│   │   ├── detection.py                   # ShelfDetector basico + dataclass Detection
+│   │   ├── classification.py              # ProductClassifier (opcional, sin pesos en repo)
+│   │   ├── advanced_classifier.py         # ProductClassifierAdvanced (opcional)
+│   │   ├── regression.py                  # StockRegressor
+│   │   ├── advanced_regressor.py          # StockQuantityRegressor (ensemble)
+│   │   ├── clustering.py                  # SKUClustering (K-Means)
+│   │   └── advanced_clustering.py         # SKUBehaviorClustering
 │   └── services/
-│       ├── preprocessing.py       # Preprocesamiento de imagenes
-│       ├── postprocessing.py      # Dibujo de bboxes y respuesta JSON
-│       └── inference_service.py   # Pipeline completo de inferencia
-├── training/
-│   ├── classification_train.py    # Entrenamiento de clasificador
-│   ├── regression_train.py        # Entrenamiento de regresor
-│   ├── clustering_train.py        # Entrenamiento de clustering
-│   └── ...                        # Scripts avanzados
-├── SKU-110K/
-│   ├── SKU110K_fixed/             # Dataset (imagenes excluidas del repo)
-│   │   └── annotations/           # Anotaciones CSV
-│   └── sku110k_project/
-│       └── src/                   # Pipeline de entrenamiento
-│           ├── train.py           # Script principal de entrenamiento
-│           ├── model.py           # RetinaNet + ResNet50 FPN
-│           ├── dataset.py         # Dataset loader con augmentations
-│           └── ...
+│       ├── preprocessing.py               # Decodificacion, crops y features
+│       ├── advanced_preprocessing.py      # CLAHE, perspectiva, secciones
+│       ├── postprocessing.py              # Dibujo de bboxes y respuesta JSON
+│       ├── shelf_analysis.py              # Deteccion de lineas de estante
+│       └── inference_service.py           # Pipeline de inferencia activo
 ├── config/
-│   └── config.yaml                # Configuracion central
+│   └── config.yaml                        # Configuracion central y rutas de pesos
 ├── data/
-│   └── weights/                   # Pesos de modelos (gitignored)
-├── requirements.txt
+│   └── weights/
+│       ├── yolov8n.pt                     # Pesos YOLOv8n COCO incluidos
+│       ├── regressor.joblib               # Regresor de demo (datos sinteticos)
+│       └── clustering.joblib              # Clustering de demo (datos sinteticos)
+├── 3d-demo/                               # Simulacion 3D standalone en raiz
+├── tests/
+│   ├── test_preprocessing.py              # Tests unitarios de preprocesamiento
+│   └── test_postprocessing.py             # Tests unitarios de postprocesamiento
+├── Proyecto_Retail_IA_GitHub/
+│   ├── 3d-demo/                           # Demo 3D con JSON reales de real_detect.py
+│   ├── PRESENTACION/web/                  # Presentacion web interactiva
+│   ├── training/                          # Scripts de entrenamiento con datos sinteticos
+│   │   ├── classification_train.py
+│   │   ├── regression_train.py
+│   │   ├── clustering_train.py
+│   │   ├── generate_synthetic_dataset.py
+│   │   └── detection_train_v2.py
+│   ├── real_detect.py                     # Genera JSONs de 3d-demo con YOLOv8-World v2
+│   ├── run_detection.py                   # Variante con grid visual usando YOLOv8-World v2
+│   ├── check_results.py                   # Utilidad para inspeccionar JSONs generados
+│   └── reporte_proyecto.tex               # Reporte LaTeX del Samsung Innovation Campus
 ├── Dockerfile
 ├── docker-compose.yml
+├── requirements.txt
+├── LICENSE
 └── README.md
 ```
 
 ---
 
-## Arquitectura del Sistema
+## Entrenamiento (Demo con Datos Sintéticos)
 
-```
-Camaras PTZ/Domo (4 unidades)
-         │
-         ▼
-Raspberry Pi 5 + AI HAT (Hailo-8L 13 TOPS)
-         │
-         ├── Captura imagenes → Procesa con YOLO11s INT8
-         ├── Cuenta productos → Actualiza inventario
-         ├── Borra imagenes procesadas
-         └── Genera alertas de stock bajo / agotado
-         │
-         ▼
-    Inventario + Alertas
-```
+Los scripts dentro de `Proyecto_Retail_IA_GitHub/training/` son **demos educativos con datos sintéticos** y sus métricas no representan rendimiento en producción:
 
-Las camaras estan conectadas al modulo central y controladas por la Raspberry Pi. El procesamiento se realiza en edge con el NPU Hailo-8L, logrando 30 FPS en tiempo real.
+- `classification_train.py`: genera imágenes sintéticas con rectángulos y ruido por clase (`create_synthetic_dataset`).
+- `regression_train.py`: genera targets simulados con una fórmula sintética (`bbox_count * units_per_bbox * num_rows * 0.7 + noise`) y entrena `regressor.joblib`.
+- `clustering_train.py`: genera perfiles sintéticos de rotación de stock y entrena `clustering.joblib`.
+- `generate_synthetic_dataset.py` y `detection_train_v2.py`: generan estantes sintéticos en formato YOLO y entrenan sobre ellos.
+
+Para regenerar las detecciones reales del demo 3D con `Proyecto_Retail_IA_GitHub/real_detect.py`, se requieren los pesos `yolov8x-worldv2.pt` (no incluidos en el repo; Ultralytics los descarga en la primera ejecución si no están junto al script).
 
 ---
 
-## Pipeline AI (Ensemble)
+## Dataset SKU-110K (Referencia Externa)
 
-| Modelo           | Funcion                               | mAP       | Tiempo    |
-| ---------------- | ------------------------------------- | --------- | --------- |
-| YOLO11x          | Detector principal (objetos pequenos) | 96.8%     | 2.1s      |
-| RT-DETR          | Transformer (productos similares)     | 95.2%     | 1.8s      |
-| RF-DETR          | Velocidad/precision optima            | 97.1%     | 1.4s      |
-| **WBF Ensemble** | **Fusion final**                      | **98.5%** | **~2.5s** |
-
-### Edge (Raspberry Pi)
-
-- Modelo: YOLO11s/n INT8 quantizado
-- NPU: Hailo-8L (13 TOPS)
-- Rendimiento: 30 FPS o snapshots cada 5 min
-
----
-
-## Dataset SKU-110K
-
-El dataset SKU-110K contiene 11,762 imagenes de estantes de tiendas con mas de 1.7 millones de bounding boxes.
-
-### Descargar Imagenes
-
-Las imagenes del dataset no estan incluidas en el repositorio por su tamano. Para descargarlas:
+El directorio `SKU-110K/` **no forma parte de este repositorio** y aquí no se ha ejecutado entrenamiento ni evaluación sobre SKU-110K. Si deseas descargar el dataset original para entrenar un detector propio de productos en estantes densos:
 
 1. Visitar: https://github.com/eg4000/SKU110K_CVPR19
-2. Descargar las imagenes y colocarlas en `SKU-110K/SKU110K_fixed/SKU110K_fixed/images/`
-
-### Entrenar el Modelo
-
-```bash
-cd SKU-110K/sku110k_project/src
-pip install -r ../requirements.txt
-python train.py --epochs 10 --batch_size 4 --subset 100
-```
+2. Descargar imágenes y anotaciones fuera del repositorio siguiendo las instrucciones de su autor.
 
 ---
 
-## Instalacion
+## Instalación y Ejecución
 
-### 1. Clonar repositorio
+### 1. Clonar y crear entorno virtual
 
 ```bash
 git clone <url-del-repo>
-cd Proyecto_Retail_IA
-```
-
-### 2. Crear entorno virtual
-
-```bash
-python -m venv venv
-venv\Scripts\activate        # Windows
-# source venv/bin/activate   # Linux/Mac
-```
-
-### 3. Instalar dependencias
-
-```bash
+cd peoyecto-retail
+python -m venv .venv
+source .venv/bin/activate      # Linux/Mac
+# .venv\Scripts\activate       # Windows
 pip install -r requirements.txt
 ```
 
----
-
-## Ejecucion
-
-### Demo 3D (sin servidor)
-
-Abrir `3d-demo/index.html` directamente en el navegador.
-
-### Backend API
+### 2. Backend FastAPI
 
 ```bash
 uvicorn backend.app:app --host 0.0.0.0 --port 5000 --reload
 ```
 
-### Docker
+Endpoints:
+- `GET /api/health` — Estado del servidor y carga de modelos.
+- `POST /api/infer` — Ejecuta el pipeline sobre una imagen (`png`, `jpg`, `jpeg`, `bmp`, `webp`, máximo 10 MB).
+
+### 3. Demo 3D con datos reales
+
+Por usar `fetch()` sobre archivos JSON locales, sirve `Proyecto_Retail_IA_GitHub/3d-demo/` con un servidor estático:
+
+```bash
+python -m http.server 8000 --directory Proyecto_Retail_IA_GitHub/3d-demo
+```
+
+Y abre `http://localhost:8000` en el navegador.
+
+### 4. Docker
 
 ```bash
 docker-compose up --build
@@ -173,19 +143,26 @@ docker-compose up --build
 
 ---
 
-## API
+## Tests
 
-| Metodo | Ruta          | Descripcion                        |
-| ------ | ------------- | ---------------------------------- |
-| POST   | `/api/infer`  | Pipeline completo sobre una imagen |
-| GET    | `/api/health` | Health check del servidor          |
+Las pruebas unitarias de preprocesamiento y postprocesamiento usan `pytest`:
+
+```bash
+pytest tests/ -q
+```
 
 ---
 
-## Tecnologias
+## Tecnologías
 
-- **AI/ML**: YOLO11x, RT-DETR, RF-DETR, WBF, ResNet18, RandomForest, K-Means
-- **Backend**: Python, FastAPI, OpenCV, PyTorch, scikit-learn
+- **Visión / ML**: YOLOv8 (Ultralytics), YOLOv8-World v2, OpenCV (CLAHE), PyTorch, scikit-learn, XGBoost, LightGBM, WBF (`ensemble-boxes`)
+- **Backend**: Python, FastAPI, Uvicorn, PyYAML
 - **Frontend**: Three.js, HTML5, CSS3, JavaScript
-- **Edge**: Raspberry Pi 5, Hailo-8L AI HAT, INT8 quantization
-- **DevOps**: Docker, Docker Compose
+- **Infraestructura**: Docker, Docker Compose, pytest
+
+---
+
+## Autor y Licencia
+
+- **Autor**: Alfredo Ramos Olivan (proyecto académico del Samsung Innovation Campus, Equipo Bisontitos).
+- **Licencia**: [MIT](LICENSE)

@@ -6,11 +6,13 @@ import numpy as np
 IMG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '3d-demo', 'images')
 DATA_OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '3d-demo', 'detection_data.json')
 
-# Path to robust YOLOv8-World model (already in project)
+# Nota: yolov8x-worldv2.pt no esta incluido en el repo; descargalo previamente
+# junto a este script o deja que Ultralytics lo descargue al ejecutar.
 MODEL_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'yolov8x-worldv2.pt')
+model_source = MODEL_PATH if os.path.exists(MODEL_PATH) else 'yolov8x-worldv2.pt'
 
-print(f"Loading YOLOv8-World model from {MODEL_PATH}...")
-model = YOLO(MODEL_PATH)
+print(f"Loading YOLOv8-World model from {model_source}...")
+model = YOLO(model_source)
 
 # High-resolution detection for small products
 custom_classes = ["product", "package", "bottle", "can", "box", "bag"]
@@ -152,7 +154,7 @@ for src, section in sources:
         info_h = 40
         info_overlay = np.zeros((info_h, w, 3), dtype=np.uint8)
         info_overlay[:] = (30, 35, 50)
-        cv2.putText(info_overlay, f'SKU-110K | Detected: {total_est} | Model Target: {len(detections)} | ROI: {section}',
+        cv2.putText(info_overlay, f'YOLOv8-World | Detected: {total_est} | Model Target: {len(detections)} | ROI: {section}',
                      (15, 26), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (200, 255, 200), 1, cv2.LINE_AA)
 
         final = np.vstack([overlay, info_overlay])
@@ -173,4 +175,4 @@ for src, section in sources:
 with open(DATA_OUT, 'w') as f:
     json.dump(all_data, f, indent=2)
 print(f'\nData saved to: {DATA_OUT}')
-print('SKU-110k Detection Sweep Complete!')
+print('YOLOv8-World Detection Sweep Complete!')
