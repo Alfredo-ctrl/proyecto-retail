@@ -1,5 +1,6 @@
 """
 Entrenamiento de regresion de stock.
+Demo con datos sinteticos: sus metricas no son de produccion.
 """
 
 import os
@@ -53,8 +54,8 @@ def generate_synthetic_regression_data(n_samples: int = 500, seed: int = 42):
     ])
 
     # --- Generar target (unidades reales) ---
-    # Relacion: unidades ~ bbox_count * num_rows + ruido
-    # (cada bbox puede contener 1-3 productos, y hay filas)
+    # Demo con datos sinteticos: formula simulada (y = bbox_count * units_per_bbox * num_rows * 0.7 + noise);
+    # las metricas obtenidas sobre estos datos no son de produccion.
     units_per_bbox = np.random.uniform(0.8, 2.5, size=n_samples)
     noise = np.random.normal(0, 1.5, size=n_samples)
 

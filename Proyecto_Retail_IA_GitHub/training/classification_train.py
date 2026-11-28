@@ -1,5 +1,6 @@
 """
 Entrenamiento de clasificacion de productos (SKU).
+Demo con datos sinteticos: sus metricas no corresponden a produccion.
 """
 
 import os
@@ -231,7 +232,8 @@ def train_classifier():
 
     # --- 5. Guardar modelo ---
     print("[5/5] Guardando modelo...")
-    weights_path = os.path.join(ROOT_DIR, config["paths"]["classifier_weights"])
+    rel_weights = config.get("paths", {}).get("classifier_weights") or "data/weights/sku_classifier.pt"
+    weights_path = os.path.join(ROOT_DIR, rel_weights)
     os.makedirs(os.path.dirname(weights_path), exist_ok=True)
 
     if best_model_state:

@@ -1,7 +1,7 @@
 """
 Synthetic Shelf Dataset Generator.
-Generates YOLO-format annotated shelf images by compositing product patches
-onto shelf backgrounds with realistic augmentation.
+Demo con datos sinteticos: genera estantes con rectangulos de colores y sus
+metricas no representan rendimiento en produccion.
 """
 
 import os

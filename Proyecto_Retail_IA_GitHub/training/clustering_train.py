@@ -1,5 +1,6 @@
 """
 Entrenamiento de clustering de comportamiento de stock.
+Demo con datos sinteticos: sus metricas no representan datos de produccion.
 """
 
 import os
