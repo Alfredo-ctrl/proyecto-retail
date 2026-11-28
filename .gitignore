@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Entornos virtuales
+venv/
+.venv/
+
+# Datos temporales / uploads / artefactos generados
+uploads/
+data/raw/
+data/processed/
+data/synthetic_dataset/
+data/training_runs/
+
+# Sistema operativo
+.DS_Store
