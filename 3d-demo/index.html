@@ -56,7 +56,7 @@
             <button class="btn-icon" id="btnToggleRpi" title="Raspberry Pi">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><circle cx="8" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="10" r="1" fill="currentColor"/><circle cx="16" cy="10" r="1" fill="currentColor"/></svg>
             </button>
-            <button class="btn-icon btn-random" id="btnRandomize" title="Aleatorizar Estantes">
+            <button class="btn-icon btn-reload" id="btnReloadData" title="Recargar datos">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12l-9-9-9 9M12 3v18"/></svg>
             </button>
             <button class="btn-icon btn-ai-summary" id="btnToggleAI" title="Resumen AI">
@@ -73,6 +73,7 @@
             </button>
         </div>
     </header>
+    <div class="data-warning" id="dataLoadWarning" style="display:none;">No se pudieron cargar los datos del demo (detection_data.json, real_inventory.json, shelf_products.json). Abre el demo con un servidor local: <code>python -m http.server 8000 --directory 3d-demo</code></div>
     <canvas id="canvas3d"></canvas>
     <div class="hud-hint" id="hudHint">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5"/></svg>
@@ -84,16 +85,16 @@
             <div class="kpi-grid">
                 <div class="kpi-card"><span class="kpi-label">Productos Detectados</span><span class="kpi-value kpi-green" id="kpiTotal">0</span></div>
                 <div class="kpi-card"><span class="kpi-label">Clases Unicas</span><span class="kpi-value kpi-blue" id="kpiSkus">0</span></div>
-                <div class="kpi-card"><span class="kpi-label">Ocupacion Promedio</span><span class="kpi-value kpi-purple" id="kpiOcc">0%</span></div>
+                <div class="kpi-card"><span class="kpi-label">Cobertura catálogo</span><span class="kpi-value kpi-purple" id="kpiOcc">0%</span></div>
                 <div class="kpi-card"><span class="kpi-label">Modelo (JSON)</span><span class="kpi-value kpi-cyan" id="kpiMap">YOLOv8-World</span></div>
             </div>
             <div class="section-block">
                 <h4>Vistas de Camaras</h4>
                 <div class="cam-feeds-grid" id="camFeedsGrid">
-                    <div class="cam-feed" data-cam="0"><div class="cam-feed-header"><span class="cam-dot cam-active"></span><span>CAM-01 Pasillo 1</span></div><div class="cam-feed-img"><img src="images/shelf_abarrotes.png" alt="Cam 1"><div class="cam-feed-overlay"></div></div><div class="cam-feed-stats"><span id="camStat0">15 productos</span><span>YOLO-World v2</span></div></div>
-                    <div class="cam-feed" data-cam="1"><div class="cam-feed-header"><span class="cam-dot cam-active"></span><span>CAM-02 Pasillo 2</span></div><div class="cam-feed-img"><img src="images/shelf_bebidas.png" alt="Cam 2"><div class="cam-feed-overlay"></div></div><div class="cam-feed-stats"><span id="camStat1">64 productos</span><span>YOLO-World v2</span></div></div>
-                    <div class="cam-feed" data-cam="2"><div class="cam-feed-header"><span class="cam-dot cam-active"></span><span>CAM-03 Pasillo 3</span></div><div class="cam-feed-img"><img src="images/shelf_snacks.png" alt="Cam 3"><div class="cam-feed-overlay"></div></div><div class="cam-feed-stats"><span id="camStat2">0 productos</span><span>YOLO-World v2</span></div></div>
-                    <div class="cam-feed" data-cam="3"><div class="cam-feed-header"><span class="cam-dot cam-active"></span><span>CAM-04 Perimetral</span></div><div class="cam-feed-img"><img src="images/shelf_limpieza.png" alt="Cam 4"><div class="cam-feed-overlay"></div></div><div class="cam-feed-stats"><span id="camStat3">42 productos</span><span>YOLO-World v2</span></div></div>
+                    <div class="cam-feed" data-cam="0"><div class="cam-feed-header"><span class="cam-dot cam-active"></span><span>CAM-01 Pasillo 1</span></div><div class="cam-feed-img"><img src="images/shelf_abarrotes.png" alt="Cam 1"><div class="cam-feed-overlay"></div></div><div class="cam-feed-stats"><span id="camStat0">—</span><span>YOLO-World v2</span></div></div>
+                    <div class="cam-feed" data-cam="1"><div class="cam-feed-header"><span class="cam-dot cam-active"></span><span>CAM-02 Pasillo 2</span></div><div class="cam-feed-img"><img src="images/shelf_bebidas.png" alt="Cam 2"><div class="cam-feed-overlay"></div></div><div class="cam-feed-stats"><span id="camStat1">—</span><span>YOLO-World v2</span></div></div>
+                    <div class="cam-feed" data-cam="2"><div class="cam-feed-header"><span class="cam-dot cam-active"></span><span>CAM-03 Pasillo 3</span></div><div class="cam-feed-img"><img src="images/shelf_snacks.png" alt="Cam 3"><div class="cam-feed-overlay"></div></div><div class="cam-feed-stats"><span id="camStat2">—</span><span>YOLO-World v2</span></div></div>
+                    <div class="cam-feed" data-cam="3"><div class="cam-feed-header"><span class="cam-dot cam-active"></span><span>CAM-04 Perimetral</span></div><div class="cam-feed-img"><img src="images/shelf_limpieza.png" alt="Cam 4"><div class="cam-feed-overlay"></div></div><div class="cam-feed-stats"><span id="camStat3">—</span><span>YOLO-World v2</span></div></div>
                 </div>
             </div>
             <div class="section-block">
@@ -119,13 +120,13 @@
         <div class="panel-body">
             <div class="inv-summary" id="invSummary">
                 <div class="inv-sum-card"><span class="inv-sum-num" id="invTotalProducts">0</span><span class="inv-sum-label">Total Unidades</span></div>
-                <div class="inv-sum-card inv-sum-ok"><span class="inv-sum-num" id="invStockOk">0</span><span class="inv-sum-label">Stock OK</span></div>
-                <div class="inv-sum-card inv-sum-low"><span class="inv-sum-num" id="invStockLow">0</span><span class="inv-sum-label">Stock Bajo</span></div>
-                <div class="inv-sum-card inv-sum-out"><span class="inv-sum-num" id="invStockOut">0</span><span class="inv-sum-label">Agotados</span></div>
+                <div class="inv-sum-card inv-sum-ok"><span class="inv-sum-num" id="invStockOk">0</span><span class="inv-sum-label">Detectados</span></div>
+                <div class="inv-sum-card inv-sum-low"><span class="inv-sum-num" id="invStockLow">0</span><span class="inv-sum-label">Sin detecciones</span></div>
+                <div class="inv-sum-card inv-sum-out"><span class="inv-sum-num" id="invStockOut">0</span><span class="inv-sum-label">Estantes con detección</span></div>
             </div>
             <div class="inv-scan-indicator"><div class="inv-scan-dot"></div><span id="invScanStatus">Escaneando continuamente</span><span class="inv-last-scan" id="invLastScan">Ultimo: --:--</span></div>
-            <div class="inv-table-wrap"><table class="inv-table" id="invTable"><thead><tr><th>Producto</th><th>Seccion</th><th>Qty</th><th>Max</th><th>Estado</th><th>Accion</th></tr></thead><tbody id="invTableBody"></tbody></table></div>
-            <div class="inv-alerts" id="invAlerts"><h4>Recomendaciones de Compra</h4><div class="inv-alerts-list" id="invAlertsList"></div></div>
+            <div class="inv-table-wrap"><table class="inv-table" id="invTable"><thead><tr><th>Producto</th><th>Seccion</th><th>Detectadas</th><th>En catálogo</th><th>Confianza</th><th>Estado</th></tr></thead><tbody id="invTableBody"></tbody></table></div>
+            <div class="inv-alerts" id="invAlerts"><h4>Sin detecciones</h4><div class="inv-alerts-list" id="invAlertsList"></div></div>
         </div>
     </aside>
     <aside class="rpi-panel" id="rpiPanel">
@@ -253,7 +254,7 @@
                 </div>
                 <div class="modal-info-grid">
                     <div class="modal-info-card"><span class="info-label">Detector</span><span class="info-value">YOLO-World v2</span></div>
-                    <div class="modal-info-card"><span class="info-label">Resolucion</span><span class="info-value" id="modalRes">1280px</span></div>
+                    <div class="modal-info-card"><span class="info-label">ImgSz inferencia</span><span class="info-value" id="modalRes">1280px</span></div>
                     <div class="modal-info-card"><span class="info-label">NMS</span><span class="info-value">IoU 0.4</span></div>
                     <div class="modal-info-card"><span class="info-label">Conf. Min</span><span class="info-value">0.05</span></div>
                 </div>
@@ -275,7 +276,7 @@
                 <div class="scan-result-grid">
                     <div class="sr-card"><span class="sr-num" id="srTotal">0</span><span class="sr-label">Total Productos</span></div>
                     <div class="sr-card"><span class="sr-num sr-blue" id="srSkus">0</span><span class="sr-label">Clases</span></div>
-                    <div class="sr-card"><span class="sr-num sr-green" id="srOcc">0%</span><span class="sr-label">Ocupacion</span></div>
+                    <div class="sr-card"><span class="sr-num sr-green" id="srOcc">0%</span><span class="sr-label">Cobertura catálogo</span></div>
                     <div class="sr-card"><span class="sr-num sr-orange" id="srTime">0s</span><span class="sr-label">Tiempo Total</span></div>
                 </div>
                 <button class="btn-scan-close" id="scanClose">Cerrar Escaneo</button>

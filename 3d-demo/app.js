@@ -1,14 +1,14 @@
 (function(){
 "use strict";
 var SHELVES=[
-{id:0,name:"Abarrotes",cat:"Abarrotes y productos generales",det:0,est:0,conf:18,time:"2.1s",res:"1280px",imgOrig:"images/shelf_abarrotes.png",imgDet:"images/shelf_abarrotes_det.png",pos:{x:-4.5,y:1.2,z:-3.8},products:["Cheerios","Honey Nut Cheerios","Frosted Flakes","Campbell's Soup","Lays Classic","Doritos","Del Monte Corn"]},
-{id:1,name:"Bebidas",cat:"Bebidas, jugos y refrescos",det:0,est:0,conf:15,time:"1.8s",res:"1280px",imgOrig:"images/shelf_bebidas.png",imgDet:"images/shelf_bebidas_det.png",pos:{x:-1.5,y:1.2,z:-3.8},products:["Coca-Cola","Pepsi","Sprite","Mountain Dew","Dasani","Aquafina","Red Bull","Monster","Tropicana"]},
-{id:2,name:"Snacks",cat:"Snacks, botanas y dulces",det:0,est:0,conf:10,time:"1.5s",res:"1280px",imgOrig:"images/shelf_snacks.png",imgDet:"images/shelf_snacks_det.png",pos:{x:1.5,y:1.2,z:-3.8},products:["Doritos","Lays BBQ","Ritz","Cheez-It","Oreo","Chips Ahoy","Hershey's"]},
-{id:3,name:"Limpieza",cat:"Productos de limpieza",det:0,est:0,conf:20,time:"1.9s",res:"1280px",imgOrig:"images/shelf_limpieza.png",imgDet:"images/shelf_limpieza_det.png",pos:{x:4.5,y:1.2,z:-3.8},products:["Tide","Gain","Seventh Generation","Dawn","Lysol","Clorox"]},
-{id:4,name:"Lacteos",cat:"Lacteos y refrigerados",det:0,est:0,conf:16,time:"1.4s",res:"1280px",imgOrig:"images/shelf_lacteos_new.png",imgDet:"images/shelf_lacteos_new_det.png",pos:{x:-4.5,y:1.2,z:0},products:["Organic Valley Milk","Stonyfield Yogurt","Clover Milk","Chobani","Philadelphia","Mantequilla"]},
-{id:5,name:"Dulces",cat:"Dulces y confiteria",det:0,est:0,conf:10,time:"1.3s",res:"1280px",imgOrig:"images/shelf_dulces.png",imgDet:"images/shelf_dulces_det.png",pos:{x:4.5,y:1.2,z:0},products:["Haribo Goldbears","Sour Patch Kids","Snickers","Reese's","M&M's","Kit Kat","Twix","Skittles"]},
-{id:6,name:"Higiene",cat:"Higiene personal",det:0,est:0,conf:20,time:"1.4s",res:"1280px",imgOrig:"images/shelf_higiene.png",imgDet:"images/shelf_higiene_det.png",pos:{x:-1.5,y:1.2,z:0},products:["Aveeno Lotion","Pantene","Herbal Essences","Dove Body Wash","Colgate","Crest","Old Spice"]},
-{id:7,name:"Cereales",cat:"Cereales y desayuno",det:0,est:0,conf:18,time:"2.1s",res:"1280px",imgOrig:"images/shelf_cereales.png",imgDet:"images/shelf_cereales_det.png",pos:{x:1.5,y:1.2,z:0},products:["Chrono Crunch","Nutri-O's","Golden Flakes","Berry Blast","Oaty Circles","Choco-Puffs","Cinna Minis"]}
+{id:0,name:"Abarrotes",cat:"Abarrotes y productos generales",det:0,est:0,conf:null,time:"—",imgsz:"1280px",imgOrig:"images/shelf_abarrotes.png",imgDet:"images/shelf_abarrotes_det.png",pos:{x:-4.5,y:1.2,z:-3.8},products:["Cheerios","Honey Nut Cheerios","Frosted Flakes","Campbell's Soup","Lays Classic","Doritos","Del Monte Corn"]},
+{id:1,name:"Bebidas",cat:"Bebidas, jugos y refrescos",det:0,est:0,conf:null,time:"—",imgsz:"1280px",imgOrig:"images/shelf_bebidas.png",imgDet:"images/shelf_bebidas_det.png",pos:{x:-1.5,y:1.2,z:-3.8},products:["Coca-Cola","Pepsi","Sprite","Mountain Dew","Dasani","Aquafina","Red Bull","Monster","Tropicana"]},
+{id:2,name:"Snacks",cat:"Snacks, botanas y dulces",det:0,est:0,conf:null,time:"—",imgsz:"1280px",imgOrig:"images/shelf_snacks.png",imgDet:"images/shelf_snacks_det.png",pos:{x:1.5,y:1.2,z:-3.8},products:["Doritos","Lays BBQ","Ritz","Cheez-It","Oreo","Chips Ahoy","Hershey's"]},
+{id:3,name:"Limpieza",cat:"Productos de limpieza",det:0,est:0,conf:null,time:"—",imgsz:"1280px",imgOrig:"images/shelf_limpieza.png",imgDet:"images/shelf_limpieza_det.png",pos:{x:4.5,y:1.2,z:-3.8},products:["Tide","Gain","Seventh Generation","Dawn","Lysol","Clorox"]},
+{id:4,name:"Lacteos",cat:"Lacteos y refrigerados",det:0,est:0,conf:null,time:"—",imgsz:"1280px",imgOrig:"images/shelf_lacteos_new.png",imgDet:"images/shelf_lacteos_new_det.png",pos:{x:-4.5,y:1.2,z:0},products:["Organic Valley Milk","Stonyfield Yogurt","Clover Milk","Chobani","Philadelphia","Mantequilla"]},
+{id:5,name:"Dulces",cat:"Dulces y confiteria",det:0,est:0,conf:null,time:"—",imgsz:"1280px",imgOrig:"images/shelf_dulces.png",imgDet:"images/shelf_dulces_det.png",pos:{x:4.5,y:1.2,z:0},products:["Haribo Goldbears","Sour Patch Kids","Snickers","Reese's","M&M's","Kit Kat","Twix","Skittles"]},
+{id:6,name:"Higiene",cat:"Higiene personal",det:0,est:0,conf:null,time:"—",imgsz:"1280px",imgOrig:"images/shelf_higiene.png",imgDet:"images/shelf_higiene_det.png",pos:{x:-1.5,y:1.2,z:0},products:["Aveeno Lotion","Pantene","Herbal Essences","Dove Body Wash","Colgate","Crest","Old Spice"]},
+{id:7,name:"Cereales",cat:"Cereales y desayuno",det:0,est:0,conf:null,time:"—",imgsz:"1280px",imgOrig:"images/shelf_cereales.png",imgDet:"images/shelf_cereales_det.png",pos:{x:1.5,y:1.2,z:0},products:["Chrono Crunch","Nutri-O's","Golden Flakes","Berry Blast","Oaty Circles","Choco-Puffs","Cinna Minis"]}
 ];
 var CAMERAS_DATA=[
 {id:0,name:"CAM-01",type:"PTZ",covers:[0,4],pos:{x:-4.5,y:4.6,z:-1.9},lookAt:{x:-4.5,y:1,z:-1.9},color:0x4f7fff},
@@ -18,32 +18,106 @@ var CAMERAS_DATA=[
 ];
 var inventory = [], scanCycleTimer = null;
 var realDetectionData = null;
+var catalogData = null;
+var catalogQty = {};
+var dataLoaded = false;
+
+function totalDetections(){
+if(!realDetectionData)return 0;
+return SHELVES.reduce(function(a,s){return a+s.det;},0);
+}
+function uniqueDetectedCount(){
+var seen={};
+inventory.forEach(function(it){if(it.qty>0)seen[it.name]=true;});
+return Object.keys(seen).length;
+}
+function catalogProductCount(){
+if(!catalogData)return 0;
+return catalogData.shelves.reduce(function(a,s){return a+s.products.length;},0);
+}
+function catalogCoverage(){
+// Cobertura en la misma granularidad que la tabla: entradas (estante, producto)
+// con al menos una deteccion sobre las 93 entradas del catalogo (61/93 = 66%).
+// uniqueDetectedCount() cuenta nombres unicos (58) y es otra metrica: "clases".
+var total=catalogProductCount();
+if(total===0)return 0;
+var det=0;
+inventory.forEach(function(it){if(it.qty>0)det++;});
+return Math.round((det/total)*100);
+}
+function weightedAvgConfidence(){
+if(!realDetectionData)return null;
+var tot=0,wsum=0;
+SHELVES.forEach(function(s){
+var d=realDetectionData[s.name];
+if(d){tot+=d.total_detections;wsum+=d.avg_confidence*d.total_detections;}
+});
+if(tot===0)return null;
+return Math.round((wsum/tot)*100);
+}
+function camDetections(camIdx){
+var total=0;
+CAMERAS_DATA[camIdx].covers.forEach(function(sid){total+=SHELVES[sid].det;});
+return total;
+}
+function updateCamStats(){
+for(var i=0;i<4;i++){
+var el=document.getElementById("camStat"+i);
+if(el)el.textContent=camDetections(i)+" productos";
+}
+}
+function showDataWarning(){
+var w=document.getElementById("dataLoadWarning");
+if(w)w.style.display="block";
+var st=document.getElementById("aiStatusText");
+if(st)st.textContent="Sin datos: abre el demo con un servidor local";
+var is=document.getElementById("invScanStatus");
+if(is)is.textContent="Sin datos";
+addRpiLog("[ERROR] No se pudieron cargar detection_data.json, real_inventory.json o shelf_products.json");
+updateDashboardAlerts();
+}
 
 async function fetchRealData() {
     try {
         const invRes = await fetch('real_inventory.json');
+        if(!invRes.ok) throw new Error("real_inventory.json: HTTP "+invRes.status);
         const invData = await invRes.json();
         const detRes = await fetch('detection_data.json');
+        if(!detRes.ok) throw new Error("detection_data.json: HTTP "+detRes.status);
         realDetectionData = await detRes.json();
         const catRes = await fetch('shelf_products.json');
-        const catalogData = await catRes.json();
-        
-        // Populate inventory from real detection data
-        inventory = invData.inventory.map(item => {
-            // Estimate max capacity based on detection (assuming mostly full shelves)
-            // If it detects 10, max is maybe 12.
-            let mx = Math.floor(item.qty * 1.25);
-            if (mx < item.qty) mx = item.qty;
-            if (mx === 0) mx = 10;
+        if(!catRes.ok) throw new Error("shelf_products.json: HTTP "+catRes.status);
+        catalogData = await catRes.json();
+
+        // Cantidad esperada por producto segun el catalogo (planograma del demo).
+        // La suma por estante coincide con catalog_total de detection_data.json (331 en total).
+        catalogQty = {};
+        catalogData.shelves.forEach(function(cs){
+            cs.products.forEach(function(p){ catalogQty[cs.id+"|"+p.name]=p.qty; });
+        });
+
+        // Inventario desde los datos reales de deteccion.
+        inventory = invData.inventory.map(function(item){
             return {
                 name: item.name,
                 section: item.section,
                 shelfId: item.shelfId,
                 qty: item.qty,
-                maxQty: mx,
+                catalogQty: (catalogQty[item.shelfId+"|"+item.name]!=null?catalogQty[item.shelfId+"|"+item.name]:null),
                 lastScan: Date.now(),
-                avgConfidence: item.avgConfidence || Math.random()
+                avgConfidence: (item.avgConfidence!=null?item.avgConfidence:null)
             };
+        });
+
+        // Productos del catalogo sin ninguna deteccion (Dulces 16, Snacks 9, Cereales 7):
+        // aparecen con 0 detecciones en vez de ocultarse.
+        catalogData.shelves.forEach(function(cs){
+            cs.products.forEach(function(p){
+                var found=inventory.some(function(it){return it.name===p.name&&it.shelfId===cs.id;});
+                if(!found){
+                    inventory.push({name:p.name, section:cs.name, shelfId:cs.id, qty:0, catalogQty:p.qty, lastScan:Date.now(), avgConfidence:null});
+                }
+            });
         });
 
         // Update shelves data from real detection data and catalog
@@ -60,10 +134,21 @@ async function fetchRealData() {
            }
         });
 
+        dataLoaded = true;
+        updateCamStats();
         updateInventoryUI();
         updateAISummary();
+        // KPIs del dashboard con los datos reales ya cargados (antes solo se
+        // llenaban al pulsar "Escaneo", y al abrir quedaban en 0).
+        var kT=document.getElementById("kpiTotal");if(kT)kT.textContent=totalDetections();
+        var kS=document.getElementById("kpiSkus");if(kS)kS.textContent=uniqueDetectedCount();
+        var kO=document.getElementById("kpiOcc");if(kO)kO.textContent=catalogCoverage()+"%";
+        addRpiLog("[LOAD] Datos reales cargados: "+totalDetections()+" detecciones, "+uniqueDetectedCount()+" productos detectados de "+catalogProductCount()+" en catalogo");
+        return true;
     } catch (e) {
         console.error("Error loading real data:", e);
+        showDataWarning();
+        return false;
     }
 }
 
@@ -71,12 +156,13 @@ function initInventory(){
     fetchRealData();
 }
 
-function getStockStatus(item){
-var r=item.qty/item.maxQty;
-if(r<=0)return{label:"Agotado",cls:"stock-out"};
-if(r<0.25)return{label:"Critico",cls:"stock-critical"};
-if(r<0.5)return{label:"Bajo",cls:"stock-low"};
-return{label:"OK",cls:"stock-ok"};
+// Estado honesto: solo dice si el producto se detecto o no.
+// No hay un umbral de stock real: la cantidad detectada no es un nivel de
+// inventario (real_detect.py asigna nombres por posicion y cicla el catalogo,
+// asi que la cantidad detectada supera casi siempre la del catalogo).
+function getDetectionStatus(item){
+if(item.qty<=0)return{label:"Sin detecciones",cls:"stock-out"};
+return{label:"Detectado",cls:"stock-ok"};
 }
 function simulateSales(){
 // Disable random sales - we are using real static detection data now
@@ -85,34 +171,34 @@ function simulateSales(){
 function updateInventoryUI(){
 var tbody=document.getElementById("invTableBody");
 if(!tbody)return;
-var html="",totalUnits=0,okCount=0,lowCount=0,outCount=0;
+if(!dataLoaded)return;
+var html="",totalUnits=0,detectedCount=0,zeroCount=0;
 inventory.forEach(function(item,i){
-var st=getStockStatus(item);
+var st=getDetectionStatus(item);
 totalUnits+=item.qty;
-if(st.cls==="stock-ok")okCount++;
-else if(st.cls==="stock-out")outCount++;
-else lowCount++;
-var pct=Math.round((item.qty/item.maxQty)*100);
-var action=st.cls==="stock-ok"?"-":"Pedir";
-html+='<tr class="inv-row '+st.cls+'-row"><td class="inv-prod-name">'+item.name+'</td><td>'+item.section+'</td><td><div class="inv-qty-bar"><div class="inv-qty-fill '+st.cls+'" style="width:'+pct+'%"></div></div><span class="inv-qty-num">'+item.qty+'</span></td><td>'+item.maxQty+'</td><td><span class="inv-badge '+st.cls+'">'+st.label+'</span></td><td>'+(action==="Pedir"?'<button class="inv-btn-order" data-idx="'+i+'">Pedir</button>':'<span class="inv-action-ok">-</span>')+'</td></tr>';
+if(st.cls==="stock-ok")detectedCount++;
+else zeroCount++;
+var barPct=(item.catalogQty&&item.catalogQty>0)?Math.min(100,Math.round((item.qty/item.catalogQty)*100)):0;
+var conf=(item.avgConfidence&&item.avgConfidence>0)?(item.avgConfidence*100).toFixed(1)+"%":"—";
+var cat=(item.catalogQty!=null?item.catalogQty:"—");
+html+='<tr class="inv-row '+st.cls+'-row"><td class="inv-prod-name">'+item.name+'</td><td>'+item.section+'</td><td><div class="inv-qty-bar"><div class="inv-qty-fill '+st.cls+'" style="width:'+barPct+'%"></div></div><span class="inv-qty-num">'+item.qty+'</span></td><td>'+cat+'</td><td>'+conf+'</td><td><span class="inv-badge '+st.cls+'">'+st.label+'</span></td></tr>';
 });
 tbody.innerHTML=html;
 var tp=document.getElementById("invTotalProducts"),so=document.getElementById("invStockOk"),sl=document.getElementById("invStockLow"),sout=document.getElementById("invStockOut");
 if(tp)tp.textContent=totalUnits;
-if(so)so.textContent=okCount;
-if(sl)sl.textContent=lowCount;
-if(sout)sout.textContent=outCount;
+if(so)so.textContent=detectedCount;
+if(sl)sl.textContent=zeroCount;
+var shelvesWithDet=SHELVES.filter(function(s){return s.det>0;}).length;
+if(sout)sout.textContent=shelvesWithDet+"/"+SHELVES.length;
 var alertsList=document.getElementById("invAlertsList");
 if(alertsList){
 var alertsHtml="";
 inventory.forEach(function(item){
-var st=getStockStatus(item);
-if(st.cls!=="stock-ok"){
-var needed=item.maxQty-item.qty;
-alertsHtml+='<div class="inv-alert-item '+st.cls+'-alert"><span class="inv-alert-icon">'+(st.cls==="stock-out"?"!":"\u26A0")+'</span><div><strong>'+item.name+'</strong> ('+item.section+')<br><small>Pedir '+needed+' unidades | Stock: '+item.qty+'/'+item.maxQty+'</small></div></div>';
+if(item.qty<=0){
+alertsHtml+='<div class="inv-alert-item stock-out-alert"><span class="inv-alert-icon">!</span><div><strong>'+item.name+'</strong> ('+item.section+')<br><small>0 detecciones | En catalogo: '+item.catalogQty+'</small></div></div>';
 }
 });
-if(!alertsHtml)alertsHtml='<div class="inv-alert-ok">Todo el inventario esta en niveles optimos</div>';
+if(!alertsHtml)alertsHtml='<div class="inv-alert-ok">Todos los productos del catalogo tienen al menos una deteccion</div>';
 alertsList.innerHTML=alertsHtml;
 }
 var ls=document.getElementById("invLastScan");
@@ -122,16 +208,18 @@ updateDashboardAlerts();
 function updateDashboardAlerts(){
 var al=document.getElementById("alertsList");
 if(!al)return;
+if(!dataLoaded){
+al.innerHTML='<div class="alert-item alert-warning"><span class="alert-icon">!</span><div><strong>Sin datos</strong><small>Abre el demo con un servidor local: python -m http.server 8000 --directory 3d-demo</small></div></div>';
+return;
+}
 var html="";
-var critItems=inventory.filter(function(i){return getStockStatus(i).cls==="stock-out"||getStockStatus(i).cls==="stock-critical";});
-critItems.slice(0,5).forEach(function(item){
-var st=getStockStatus(item);
-var cls=st.cls==="stock-out"?"alert-danger":"alert-warning";
-html+='<div class="alert-item '+cls+'"><span class="alert-icon">'+(st.cls==="stock-out"?"!":"\u26A0")+'</span><div><strong>'+item.name+' ('+item.section+')</strong><small>'+st.label+': '+item.qty+'/'+item.maxQty+' unidades</small></div></div>';
+var zeroItems=inventory.filter(function(i){return i.qty<=0;});
+zeroItems.slice(0,5).forEach(function(item){
+html+='<div class="alert-item alert-warning"><span class="alert-icon">!</span><div><strong>'+item.name+' ('+item.section+')</strong><small>Sin detecciones: 0/'+item.catalogQty+' unidades en catalogo</small></div></div>';
 });
-var okItems=inventory.filter(function(i){return getStockStatus(i).cls==="stock-ok";});
-if(okItems.length>0){
-html+='<div class="alert-item alert-success"><span class="alert-icon">&#10003;</span><div><strong>'+okItems.length+' productos con stock optimo</strong><small>Niveles adecuados de inventario</small></div></div>';
+var detCount=inventory.filter(function(i){return i.qty>0;}).length;
+if(detCount>0){
+html+='<div class="alert-item alert-success"><span class="alert-icon">&#10003;</span><div><strong>'+detCount+' productos detectados de '+catalogProductCount()+' en catalogo</strong><small>'+totalDetections()+' detecciones en total</small></div></div>';
 }
 al.innerHTML=html;
 }
@@ -146,83 +234,87 @@ updateAISummary();
 camIdx=(camIdx+1)%4;
 },8000);
 }
-function randomizeShelves(){
-// Randomize is disabled. We want to show REAL data.
-addRpiLog("[ACTION] Recalculando datos reales de estantes...");
-fetchRealData().then(() => {
-    startScan(); // Trigger the scan animation
+function reloadData(){
+// Recarga los JSON reales. No aleatoriza nada: los datos son precalculados.
+addRpiLog("[ACTION] Recargando datos reales de estantes...");
+fetchRealData().then(function(ok){
+    if(ok)startScan();
 });
 }
 function updateAISummary(){
 var el=document.getElementById("aiSummaryContent");
 if(!el)return;
-var totalUnits=0,totalMax=0,okCount=0,lowCount=0,outCount=0,critItems=[];
+if(!dataLoaded){
+el.innerHTML='<div class="ai-report"><div class="ai-section"><h4>Sin datos</h4><p class="ai-text">No se pudieron cargar detection_data.json, real_inventory.json ni shelf_products.json. Abre el demo con un servidor local: <code>python -m http.server 8000 --directory 3d-demo</code></p></div></div>';
+var st0=document.getElementById("aiStatusText");
+if(st0)st0.textContent="Sin datos: abre el demo con un servidor local";
+return;
+}
+var totalUnits=0,detectedCount=0,zeroItems=[];
 inventory.forEach(function(item){
-var st=getStockStatus(item);
 totalUnits+=item.qty;
-totalMax+=item.maxQty;
-if(st.cls==="stock-ok")okCount++;
-else if(st.cls==="stock-out"){outCount++;critItems.push(item);}
-else{lowCount++;if(st.cls==="stock-critical")critItems.push(item);}
+if(item.qty>0)detectedCount++;
+else zeroItems.push(item);
 });
-var occ=Math.round((totalUnits/totalMax)*100);
-var totalDet=SHELVES.reduce(function(a,s){return a+s.det;},0);
+var coverage=catalogCoverage();
+var avgConf=weightedAvgConfidence();
+var shelvesWithDet=SHELVES.filter(function(s){return s.det>0;}).length;
 var now=new Date();
 var timeStr=now.getHours().toString().padStart(2,"0")+":"+now.getMinutes().toString().padStart(2,"0")+":"+now.getSeconds().toString().padStart(2,"0");
 var html='<div class="ai-report">';
 html+='<div class="ai-report-header"><span class="ai-report-time">Actualizado: '+timeStr+'</span></div>';
 html+='<div class="ai-section"><h4>Estado General del Inventario</h4>';
-html+='<div class="ai-metrics"><div class="ai-metric"><span class="ai-metric-val">'+totalUnits+'</span><span class="ai-metric-label">Unidades en tienda</span></div>';
-html+='<div class="ai-metric"><span class="ai-metric-val ai-val-blue">'+occ+'%</span><span class="ai-metric-label">Ocupacion general</span></div>';
-html+='<div class="ai-metric"><span class="ai-metric-val ai-val-green">'+okCount+'</span><span class="ai-metric-label">Productos OK</span></div>';
-html+='<div class="ai-metric"><span class="ai-metric-val ai-val-red">'+(lowCount+outCount)+'</span><span class="ai-metric-label">Requieren atencion</span></div></div></div>';
+html+='<div class="ai-metrics"><div class="ai-metric"><span class="ai-metric-val">'+totalUnits+'</span><span class="ai-metric-label">Unidades detectadas</span></div>';
+html+='<div class="ai-metric"><span class="ai-metric-val ai-val-blue">'+coverage+'%</span><span class="ai-metric-label">Cobertura del catalogo</span></div>';
+html+='<div class="ai-metric"><span class="ai-metric-val ai-val-green">'+detectedCount+'</span><span class="ai-metric-label">Productos detectados</span></div>';
+html+='<div class="ai-metric"><span class="ai-metric-val ai-val-red">'+zeroItems.length+'</span><span class="ai-metric-label">Sin detecciones</span></div></div></div>';
 html+='<div class="ai-section"><h4>Deteccion YOLOv8-World v2 (Datos Reales)</h4>';
-html+='<p class="ai-text">Los archivos <code>detection_data.json</code> y <code>real_inventory.json</code> provienen de la ejecucion de <strong>YOLOv8-World v2</strong> sobre los 8 estantes del demo, registrando <strong>'+totalUnits+' unidades</strong> en total.</p></div>';
-if(critItems.length>0){
-html+='<div class="ai-section ai-section-alert"><h4>Productos Criticos</h4><ul class="ai-crit-list">';
-critItems.slice(0,8).forEach(function(item){
-var st=getStockStatus(item);
-html+='<li class="ai-crit-item"><strong>'+item.name+'</strong> ('+item.section+') &mdash; '+item.qty+'/'+item.maxQty+' uds <span class="ai-crit-badge '+st.cls+'">'+st.label+'</span></li>';
+html+='<p class="ai-text">Los archivos <code>detection_data.json</code> y <code>real_inventory.json</code> provienen de la ejecucion de <strong>YOLOv8-World v2</strong> sobre los 8 estantes del demo, registrando <strong>'+totalUnits+' detecciones</strong> en total. '+shelvesWithDet+' de 8 estantes tienen al menos una deteccion. Confianza media ponderada: <strong>'+(avgConf!=null?avgConf+"%":"—")+'</strong> (umbral 0.05).</p></div>';
+if(zeroItems.length>0){
+html+='<div class="ai-section ai-section-alert"><h4>Productos sin detecciones</h4><ul class="ai-crit-list">';
+zeroItems.slice(0,8).forEach(function(item){
+html+='<li class="ai-crit-item"><strong>'+item.name+'</strong> ('+item.section+') &mdash; 0/'+item.catalogQty+' uds en catalogo <span class="ai-crit-badge stock-out">Sin detecciones</span></li>';
 });
+if(zeroItems.length>8)html+='<li class="ai-crit-item">y '+(zeroItems.length-8)+' mas sin detecciones.</li>';
 html+='</ul></div>';
 }
-html+='<div class="ai-section"><h4>Analisis por Seccion</h4><div class="ai-section-grid">';
+html+='<div class="ai-section"><h4>Detecciones por Seccion</h4><div class="ai-section-grid">';
 var sections={};
 inventory.forEach(function(item){
-if(!sections[item.section])sections[item.section]={total:0,max:0,items:0};
+if(!sections[item.section])sections[item.section]={total:0,items:0};
 sections[item.section].total+=item.qty;
-sections[item.section].max+=item.maxQty;
 sections[item.section].items++;
 });
 Object.keys(sections).forEach(function(sec){
 var s=sections[sec];
-var pct=Math.round((s.total/s.max)*100);
-var cls=pct>60?"ai-sec-ok":pct>30?"ai-sec-warn":"ai-sec-crit";
-html+='<div class="ai-sec-card '+cls+'"><span class="ai-sec-name">'+sec+'</span><div class="ai-sec-bar"><div class="ai-sec-fill" style="width:'+pct+'%"></div></div><span class="ai-sec-pct">'+pct+'%</span></div>';
+var pct=totalUnits>0?Math.round((s.total/totalUnits)*100):0;
+var cls=s.total===0?"ai-sec-crit":"ai-sec-ok";
+html+='<div class="ai-sec-card '+cls+'"><span class="ai-sec-name">'+sec+'</span><div class="ai-sec-bar"><div class="ai-sec-fill" style="width:'+pct+'%"></div></div><span class="ai-sec-pct">'+pct+'% ('+s.total+')</span></div>';
 });
 html+='</div></div>';
 html+='<div class="ai-section"><h4>Recomendaciones</h4><ul class="ai-rec-list">';
-if(outCount>0)html+='<li>Reabastecer inmediatamente '+outCount+' productos agotados.</li>';
-if(lowCount>0)html+='<li>Revisar '+lowCount+' productos con stock bajo antes del cierre.</li>';
-if(occ<50)html+='<li>Ocupacion general debajo del 50%. Considerar pedido mayorista.</li>';
-if(occ>=70)html+='<li>Ocupacion general adecuada. Mantener ritmo de reabastecimiento.</li>';
+if(zeroItems.length>0)html+='<li>Revisar los estantes con productos sin detecciones ('+zeroItems.length+' productos): verificar la imagen con deteccion y la posicion de la camara.</li>';
+if(avgConf!=null&&avgConf<30)html+='<li>Confianza media '+avgConf+'% (YOLOv8-World open-vocabulary, umbral 0.05): verificar las detecciones de baja confianza en la imagen con deteccion.</li>';
+html+='<li>Nota: la cantidad detectada puede superar la del catalogo porque real_detect.py asigna nombres por posicion y cicla el catalogo; no es un nivel de stock.</li>';
 html+='<li>Siguiente escaneo programado en 8 segundos.</li>';
 html+='</ul></div>';
 html+='</div>';
 el.innerHTML=html;
 var statusText=document.getElementById("aiStatusText");
 if(statusText){
-if(outCount>0)statusText.textContent="ALERTA: "+outCount+" productos agotados detectados";
-else if(lowCount>5)statusText.textContent="Atencion: "+lowCount+" productos con stock bajo";
-else statusText.textContent="Inventario estable | Ocupacion: "+occ+"%";
+if(zeroItems.length>0)statusText.textContent="Atencion: "+zeroItems.length+" productos sin detecciones";
+else statusText.textContent="Inventario estable | "+totalUnits+" detecciones";
 }
 }
 var rpiStats={cpu:42,ram:58,temp:51,npu:67};
 function updateRpiUI(){
-rpiStats.cpu=Math.max(15,Math.min(95,rpiStats.cpu+(Math.random()*10-5)));
-rpiStats.ram=Math.max(40,Math.min(85,rpiStats.ram+(Math.random()*4-2)));
-rpiStats.temp=Math.max(38,Math.min(72,rpiStats.temp+(Math.random()*3-1.5)));
-rpiStats.npu=Math.max(20,Math.min(98,rpiStats.npu+(Math.random()*8-4)));
+// Telemetria simulada (el panel dice "Simulacion"): variacion determinista
+// suave alrededor de los valores base, sin numeros aleatorios.
+var t=Date.now()/9000;
+rpiStats.cpu=Math.max(15,Math.min(95,42+Math.round(6*Math.sin(t))));
+rpiStats.ram=Math.max(40,Math.min(85,58+Math.round(3*Math.sin(t*1.3))));
+rpiStats.temp=Math.max(38,Math.min(72,51+Math.round(2*Math.sin(t*0.7))));
+rpiStats.npu=Math.max(20,Math.min(98,67+Math.round(8*Math.sin(t*1.7))));
 var els=[
 {bar:"rpiCpu",val:"rpiCpuVal",v:rpiStats.cpu,suffix:"%"},
 {bar:"rpiRam",val:"rpiRamVal",v:rpiStats.ram,suffix:"%"},
@@ -260,6 +352,23 @@ var shelfMeshes=[],camMeshGroups=[],labelEls=[],camLabelEls=[];
 var raycaster,mouse;
 var isLoaded=false,time=0;
 function init(){
+// La carga de datos no depende del 3D: se intenta aunque WebGL falle.
+initInventory();
+startContinuousScanning();
+setInterval(updateRpiUI,2000);
+var logIdx=0;
+setInterval(function(){
+var msgs=[
+"[SIM] Frame simulado en UI: "+totalDetections()+" objetos",
+"[SIM] Demo 3D activa con datos reales de detection_data.json",
+"[MEM] Buffer simulado: 4/4 camaras",
+"[NET] Inventario cargado desde real_inventory.json",
+"[TEMP] Temp simulada: "+Math.round(rpiStats.temp)+"C",
+"[CAM] Enfocado a estante "+SHELVES[logIdx%SHELVES.length].name
+];
+addRpiLog(msgs[logIdx%msgs.length]);
+logIdx++;
+},5000);
 try{
 var canvas=document.getElementById("canvas3d");
 scene=new THREE.Scene();
@@ -290,19 +399,6 @@ canvas.addEventListener("click",onClick);
 canvas.addEventListener("mousemove",onMouseMove);
 for(var i=0;i<SHELVES.length;i++)labelEls.push(document.getElementById("label3d_"+i));
 for(var j=0;j<CAMERAS_DATA.length;j++)camLabelEls.push(document.getElementById("camLabel"+j));
-initInventory();updateInventoryUI();startContinuousScanning();updateAISummary();
-setInterval(updateRpiUI,2000);
-setInterval(function(){
-var msgs=[
-"[SIM] Frame simulado en UI: "+(Math.floor(Math.random()*50)+10)+" objetos",
-"[SIM] Demo 3D activa con datos reales de detection_data.json",
-"[MEM] Buffer simulado: "+(Math.floor(Math.random()*3)+1)+"/4 camaras",
-"[NET] Inventario cargado desde real_inventory.json",
-"[TEMP] Temp simulada: "+Math.round(rpiStats.temp)+"C",
-"[CAM] Enfocado a estante "+SHELVES[Math.floor(Math.random()*8)].name
-];
-addRpiLog(msgs[Math.floor(Math.random()*msgs.length)]);
-},5000);
 animate();simulateLoading();
 }catch(err){
 document.getElementById("loadingScreen").classList.add("hidden");
@@ -314,7 +410,7 @@ var bar=document.getElementById("loadingBarFill");
 var steps=["ls1","ls2","ls3","ls4"];
 var progress=0,stepIdx=0;
 var iv=setInterval(function(){
-progress+=Math.random()*18+8;
+progress+=12;
 if(progress>(stepIdx+1)*25&&stepIdx<steps.length){
 var el=document.getElementById(steps[stepIdx]);
 if(el){el.classList.remove("active");el.classList.add("done");}
@@ -413,7 +509,7 @@ var pal=productPalettes[i];
 for(var lv3=0;lv3<4;lv3++){
 for(var px2=0;px2<6;px2++){
 var prodCol=parseInt(pal[px2%pal.length].replace("#",""),16);
-var prodBox=new THREE.Mesh(new THREE.BoxGeometry(0.18+Math.random()*0.08,0.25+Math.random()*0.2,0.15+Math.random()*0.05),new THREE.MeshStandardMaterial({color:prodCol,roughness:0.5,metalness:0.15}));
+var prodBox=new THREE.Mesh(new THREE.BoxGeometry(0.18+((px2+lv3)%4)*0.02,0.25+((px2*3+lv3)%5)*0.04,0.15+((px2+lv3)%3)*0.02),new THREE.MeshStandardMaterial({color:prodCol,roughness:0.5,metalness:0.15}));
 prodBox.position.set(-0.75+px2*0.32,0.5+lv3*0.7,0.05);prodBox.castShadow=true;g.add(prodBox);
 }
 }
@@ -516,10 +612,10 @@ function openModal(sid){
 var d=SHELVES[sid];if(!d)return;
 document.getElementById("modalTitle").textContent=d.name+" | Deteccion AI";
 document.getElementById("modalDetCount").textContent=d.det;
-document.getElementById("modalConf").textContent=d.conf+"%";
+document.getElementById("modalConf").textContent=(d.conf?d.conf+"%":"—");
 document.getElementById("modalTime").textContent=d.time;
 document.getElementById("modalModel").textContent="YOLOv8-World v2";
-document.getElementById("modalRes").textContent=d.res;
+document.getElementById("modalRes").textContent=d.imgsz;
 document.getElementById("modalImageDetected").src=d.imgDet;
 document.getElementById("modalImageOriginal").src=d.imgOrig;
 document.getElementById("tabDetected").classList.add("active");
@@ -528,14 +624,19 @@ document.getElementById("modalImageDetected").classList.add("active");
 document.getElementById("modalImageOriginal").classList.remove("active");
 var pl=document.getElementById("productList");pl.innerHTML="";
 var colors=["#4f7fff","#34d399","#a78bfa","#fb923c","#60a5fa","#f87171","#22d3ee","#fbbf24"];
+if(!dataLoaded){
+pl.innerHTML='<div class="product-empty">Sin datos: abre el demo con un servidor local (python -m http.server 8000 --directory 3d-demo).</div>';
+}else{
+if(d.det===0){
+pl.innerHTML+='<div class="product-empty">Sin detecciones: ningun producto del catalogo se detecto en este estante.</div>';
+}
 d.products.forEach(function(p,i){
 var invItem=inventory.find(function(it){return it.name===p&&it.shelfId===sid;});
-if (invItem) {
-    var conf=(invItem.avgConfidence * 100).toFixed(1);
-    var qtyStr=" ("+invItem.qty+" uds)";
-    pl.innerHTML+='<div class="product-item"><span class="product-dot" style="background:'+colors[i%8]+'"></span><span class="product-name">'+p+qtyStr+'</span><span class="product-conf">'+conf+'%</span></div>';
-}
+var qtyStr=invItem?(" ("+invItem.qty+" uds)"):"";
+var conf=(invItem&&invItem.avgConfidence&&invItem.avgConfidence>0)?(invItem.avgConfidence*100).toFixed(1)+"%":"—";
+pl.innerHTML+='<div class="product-item"><span class="product-dot" style="background:'+colors[i%8]+'"></span><span class="product-name">'+p+qtyStr+'</span><span class="product-conf">'+conf+'</span></div>';
 });
+}
 modalOverlay.classList.add("active");controls.enabled=false;
 }
 function closeModal(){modalOverlay.classList.remove("active");controls.enabled=true;}
@@ -561,11 +662,12 @@ document.getElementById("inventoryClose").addEventListener("click",function(){do
 document.getElementById("btnToggleRpi").addEventListener("click",function(){closePanels("rpiPanel");document.getElementById("rpiPanel").classList.toggle("open");});
 document.getElementById("rpiClose").addEventListener("click",function(){document.getElementById("rpiPanel").classList.remove("open");});
 document.getElementById("btnToggleAI").addEventListener("click",function(){closePanels("aiPanel");document.getElementById("aiPanel").classList.toggle("open");updateAISummary();});
-document.getElementById("btnRandomize").addEventListener("click",randomizeShelves);
+document.getElementById("btnReloadData").addEventListener("click",reloadData);
 document.getElementById("aiClose").addEventListener("click",function(){document.getElementById("aiPanel").classList.remove("open");});
 document.getElementById("btnRunScan").addEventListener("click",startScan);
 document.getElementById("scanClose").addEventListener("click",function(){document.getElementById("scanOverlay").classList.remove("active");});
 function startScan(){
+if(!dataLoaded){showDataWarning();return;}
 var ov=document.getElementById("scanOverlay");ov.classList.add("active");
 document.getElementById("scanResults").style.display="none";
 var bar=document.getElementById("scanBarFill"),pct=document.getElementById("scanPercent");
@@ -573,9 +675,10 @@ bar.style.width="0%";pct.textContent="0%";
 for(var i=0;i<4;i++){var el=document.getElementById("scanCam"+i);el.className="scan-cam";el.innerHTML='<span class="sc-dot"></span> CAM-0'+(i+1)+': Esperando';}
 var progress=0,camIdx=0;
 var camNames=["CAM-01: Pasillo 1","CAM-02: Pasillo 2","CAM-03: Pasillo 3","CAM-04: Perimetral"];
-var camDets=[15,64,0,42];
+var camDets=[camDetections(0),camDetections(1),camDetections(2),camDetections(3)];
+var t0=Date.now();
 var iv=setInterval(function(){
-progress+=Math.random()*4+2;
+progress+=4;
 var newCam=Math.floor(progress/25);
 if(newCam>camIdx&&camIdx<4){var prev=document.getElementById("scanCam"+camIdx);prev.className="scan-cam done";prev.innerHTML='<span class="sc-dot"></span> '+camNames[camIdx]+': '+camDets[camIdx]+' detectados';camIdx=newCam;}
 if(camIdx<4){var cur=document.getElementById("scanCam"+camIdx);cur.className="scan-cam scanning";cur.innerHTML='<span class="sc-dot"></span> '+camNames[camIdx]+': Escaneando';}
@@ -584,16 +687,18 @@ progress=100;clearInterval(iv);
 if(camIdx<=3){var last=document.getElementById("scanCam"+Math.min(camIdx,3));last.className="scan-cam done";last.innerHTML='<span class="sc-dot"></span> '+camNames[Math.min(camIdx,3)]+': '+camDets[Math.min(camIdx,3)]+' detectados';}
 setTimeout(function(){
 var total=camDets.reduce(function(a,b){return a+b;},0);
+var elapsed=((Date.now()-t0)/1000).toFixed(1)+"s";
+var cov=catalogCoverage();
 document.getElementById("srTotal").textContent=total;
-document.getElementById("srSkus").textContent="4";
-document.getElementById("srOcc").textContent="76%";
-document.getElementById("srTime").textContent="5.4s";
+document.getElementById("srSkus").textContent=uniqueDetectedCount();
+document.getElementById("srOcc").textContent=cov+"%";
+document.getElementById("srTime").textContent=elapsed;
 document.getElementById("scanResults").style.display="block";
 document.getElementById("kpiTotal").textContent=total;
-document.getElementById("kpiSkus").textContent="4";
-document.getElementById("kpiOcc").textContent="76%";
+document.getElementById("kpiSkus").textContent=uniqueDetectedCount();
+document.getElementById("kpiOcc").textContent=cov+"%";
 simulateSales();updateInventoryUI();updateAISummary();
-addRpiLog("[SCAN] Escaneo completo: "+total+" productos en 5.4s");
+addRpiLog("[SCAN] Escaneo completo: "+total+" productos, "+uniqueDetectedCount()+" clases, cobertura "+cov+"% en "+elapsed);
 },400);
 }
 bar.style.width=Math.min(progress,100)+"%";pct.textContent=Math.floor(Math.min(progress,100))+"%";
