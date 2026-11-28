@@ -12,20 +12,17 @@ Prototipo académico de visión computacional para auditoría de estantes en tie
    - `config/config.yaml` no incluye pesos entrenados para `ProductClassifier` (`classifier_weights: null`) y sus etiquetas `Cereal_A`/`Bebida_A` son placeholders de demo. Por eso el pipeline activo usa directamente las clases detectadas por YOLOv8n mapeadas a retail.
 3. **Detector multi-escala experimental (`backend/models/ensemble_detector.py`)**:
    - Implementa `EnsembleDetector` con fusión **WBF (Weighted Boxes Fusion)** y refinamiento geométrico por líneas de estante (`backend/services/shelf_analysis.py`).
-4. **Demo 3D interactivo en Three.js**:
-   - `Proyecto_Retail_IA_GitHub/3d-demo/`: versión extendida con datos precalculados por `real_detect.py` usando **YOLOv8-World v2** (`detection_data.json`, `real_inventory.json`, `shelf_products.json`) sobre 8 estantes.
-   - `3d-demo/` (raíz): simulación visual standalone en el navegador.
+4. **Demo 3D interactivo en Three.js (`3d-demo/`)**:
+   - Datos precalculados por `real_detect.py` usando **YOLOv8-World v2** (`detection_data.json`, `real_inventory.json`, `shelf_products.json`) sobre 8 estantes.
 5. **Presentación y reporte académico**:
-   - `Proyecto_Retail_IA_GitHub/PRESENTACION/web/`: presentación interactiva del proyecto.
-   - `Proyecto_Retail_IA_GitHub/reporte_proyecto.tex`: reporte técnico en LaTeX.
+   - `PRESENTACION/web/`: presentación interactiva del proyecto.
+   - `reporte_proyecto.tex`: reporte técnico en LaTeX.
 
 > **Nota de alcance:** En este repositorio no hay benchmarks medidos de mAP, precisión ni FPS, ni código integrado para NPU edge (la Raspberry Pi 5 se documenta como plataforma objetivo del diseño).
 
 ---
 
 ## Estructura del Proyecto
-
-Actualmente el repositorio conserva una copia principal en raíz y el contenido extendido dentro de `Proyecto_Retail_IA_GitHub/`:
 
 ```
 .
@@ -54,23 +51,25 @@ Actualmente el repositorio conserva una copia principal en raíz y el contenido 
 │       ├── yolov8n.pt                     # Pesos YOLOv8n COCO incluidos
 │       ├── regressor.joblib               # Regresor de demo (datos sinteticos)
 │       └── clustering.joblib              # Clustering de demo (datos sinteticos)
-├── 3d-demo/                               # Simulacion 3D standalone en raiz
+├── 3d-demo/                               # Demo 3D con JSON reales de real_detect.py
+│   ├── detection_data.json                # Detecciones precalculadas (YOLOv8-World v2)
+│   ├── real_inventory.json                # Inventario real por estante
+│   ├── shelf_products.json                # Productos por estante
+│   └── images/                            # Fotos de estantes y versiones con detecciones
+├── PRESENTACION/web/                      # Presentacion web interactiva
+├── training/                              # Scripts de entrenamiento con datos sinteticos
+│   ├── classification_train.py
+│   ├── regression_train.py
+│   ├── clustering_train.py
+│   ├── generate_synthetic_dataset.py
+│   └── detection_train_v2.py
 ├── tests/
 │   ├── test_preprocessing.py              # Tests unitarios de preprocesamiento
 │   └── test_postprocessing.py             # Tests unitarios de postprocesamiento
-├── Proyecto_Retail_IA_GitHub/
-│   ├── 3d-demo/                           # Demo 3D con JSON reales de real_detect.py
-│   ├── PRESENTACION/web/                  # Presentacion web interactiva
-│   ├── training/                          # Scripts de entrenamiento con datos sinteticos
-│   │   ├── classification_train.py
-│   │   ├── regression_train.py
-│   │   ├── clustering_train.py
-│   │   ├── generate_synthetic_dataset.py
-│   │   └── detection_train_v2.py
-│   ├── real_detect.py                     # Genera JSONs de 3d-demo con YOLOv8-World v2
-│   ├── run_detection.py                   # Variante con grid visual usando YOLOv8-World v2
-│   ├── check_results.py                   # Utilidad para inspeccionar JSONs generados
-│   └── reporte_proyecto.tex               # Reporte LaTeX del Samsung Innovation Campus
+├── real_detect.py                         # Genera JSONs de 3d-demo con YOLOv8-World v2
+├── run_detection.py                       # Variante con grid visual usando YOLOv8-World v2
+├── check_results.py                       # Utilidad para inspeccionar JSONs generados
+├── reporte_proyecto.tex                   # Reporte LaTeX del Samsung Innovation Campus
 ├── Dockerfile
 ├── docker-compose.yml
 ├── requirements.txt
@@ -82,14 +81,14 @@ Actualmente el repositorio conserva una copia principal en raíz y el contenido 
 
 ## Entrenamiento (Demo con Datos Sintéticos)
 
-Los scripts dentro de `Proyecto_Retail_IA_GitHub/training/` son **demos educativos con datos sintéticos** y sus métricas no representan rendimiento en producción:
+Los scripts dentro de `training/` son **demos educativos con datos sintéticos** y sus métricas no representan rendimiento en producción:
 
 - `classification_train.py`: genera imágenes sintéticas con rectángulos y ruido por clase (`create_synthetic_dataset`).
 - `regression_train.py`: genera targets simulados con una fórmula sintética (`bbox_count * units_per_bbox * num_rows * 0.7 + noise`) y entrena `regressor.joblib`.
 - `clustering_train.py`: genera perfiles sintéticos de rotación de stock y entrena `clustering.joblib`.
 - `generate_synthetic_dataset.py` y `detection_train_v2.py`: generan estantes sintéticos en formato YOLO y entrenan sobre ellos.
 
-Para regenerar las detecciones reales del demo 3D con `Proyecto_Retail_IA_GitHub/real_detect.py`, se requieren los pesos `yolov8x-worldv2.pt` (no incluidos en el repo; Ultralytics los descarga en la primera ejecución si no están junto al script).
+Para regenerar las detecciones reales del demo 3D con `real_detect.py`, se requieren los pesos `yolov8x-worldv2.pt` (no incluidos en el repo; Ultralytics los descarga en la primera ejecución si no están junto al script).
 
 ---
 
@@ -127,10 +126,10 @@ Endpoints:
 
 ### 3. Demo 3D con datos reales
 
-Por usar `fetch()` sobre archivos JSON locales, sirve `Proyecto_Retail_IA_GitHub/3d-demo/` con un servidor estático:
+Por usar `fetch()` sobre archivos JSON locales, sirve `3d-demo/` con un servidor estático:
 
 ```bash
-python -m http.server 8000 --directory Proyecto_Retail_IA_GitHub/3d-demo
+python -m http.server 8000 --directory 3d-demo
 ```
 
 Y abre `http://localhost:8000` en el navegador.
