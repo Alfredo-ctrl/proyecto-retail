@@ -230,7 +230,7 @@ def build_response_v3(
     suggest_action_fn=None,
 ) -> Dict[str, Any]:
     """
-    Enriched response builder v3 for GodMode pipeline.
+    Enriched response builder v3 for CLAHE + YOLOv8 pipeline.
     Uses YOLO class names directly (no separate classifier).
     """
     # Cluster descriptions
